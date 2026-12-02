@@ -43,14 +43,14 @@ export const CATALOGO_VEHICULOS = {
 export const MARCAS = Object.keys(CATALOGO_VEHICULOS);
 
 export const CLIENTES_MOCK_NAMES = [
-  "Angel Ivan Ortega Chaverría","María García López","Roberto Díaz Ramos",
+  "Ana Torres Medina","María García López","Roberto Díaz Ramos",
   "Sofía Torres Ruiz","Juan Pérez Salinas","Carmen López Vargas",
 ];
 
 export const VENDEDORES_MOCK_NAMES = ["ADMINISTRADOR","Laura Ríos","Marco A. Cruz","Carlos Soto"];
 
 export const CONCESIONARIOS_MOCK = {
-  "Angel Ivan Ortega Chaverría": [
+  "Ana Torres Medina": [
     { id: "C001", label: "CON-MOR-1042 — Cuernavaca" },
     { id: "C002", label: "CON-MOR-1043 — Cuernavaca" },
   ],

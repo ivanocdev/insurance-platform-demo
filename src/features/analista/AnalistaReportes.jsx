@@ -29,9 +29,9 @@ const VENCIMIENTOS_DATA = [
 ];
 
 const COBROS_DATA = [
-  { id:"3413241", asegurado:"Angel Ivan Ortega", oficina:"OFICINA NORTE",       vendedor:"Laura Ríos",  cuota:1, monto:785.70, fecha:"13/03/2026", forma:"Efectivo",      ref:"REC-042" },
-  { id:"3413198", asegurado:"María García",      oficina:"AMPARO CENTRO",vendedor:"Marco A. Cruz", cuota:1, monto:2200.00,fecha:"12/03/2026", forma:"Efectivo",      ref:"REC-038" },
-  { id:"3413167", asegurado:"Roberto Díaz",      oficina:"AMPARO CENTRO",vendedor:"Laura Ríos",  cuota:1, monto:637.00, fecha:"11/03/2026", forma:"Efectivo",      ref:"REC-031" },
+  { id:"5000101", asegurado:"Ana Torres", oficina:"OFICINA NORTE",       vendedor:"Laura Ríos",  cuota:1, monto:785.70, fecha:"13/03/2026", forma:"Efectivo",      ref:"REC-042" },
+  { id:"5000198", asegurado:"María García",      oficina:"AMPARO CENTRO",vendedor:"Marco A. Cruz", cuota:1, monto:2200.00,fecha:"12/03/2026", forma:"Efectivo",      ref:"REC-038" },
+  { id:"5000167", asegurado:"Roberto Díaz",      oficina:"AMPARO CENTRO",vendedor:"Laura Ríos",  cuota:1, monto:637.00, fecha:"11/03/2026", forma:"Efectivo",      ref:"REC-031" },
   { id:"3410888", asegurado:"José Martínez",     oficina:"OFICINA NORTE",       vendedor:"Marco A. Cruz", cuota:3, monto:580.00, fecha:"19/09/2025", forma:"Efectivo",      ref:"REC-021" },
   { id:"3408500", asegurado:"Ana Gutiérrez",     oficina:"AMPARO CUAUTLA",     vendedor:"Patricia Morales",cuota:3,monto:785.70,fecha:"10/07/2025", forma:"Transferencia", ref:"TRF-0198" },
 ];

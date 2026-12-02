@@ -1287,7 +1287,7 @@ export default function PoliciasDia({ usuario }) {
                     setF("numero_poliza", e.target.value.toUpperCase())
                   }
                   required
-                  placeholder="Ej. 3413241"
+                  placeholder="Ej. 5000101"
                   className={inpCls}
                 />
               </div>

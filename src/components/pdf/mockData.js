@@ -236,7 +236,7 @@ export const mockCoberturas = [
 // Corresponde a la persona física que cotizó/emitió la póliza.
 // Fuente en Supabase: tabla `usuarios` con rol OPERADOR.
 export const mockAgente = {
-  nombre:   'LAURA ROSHER',
+  nombre:   'LAURA RÍOS',
   codigo:   'LR-0126',
   telefono: '777 234 5678',
   email:    'laura.rios@amparo.demo',

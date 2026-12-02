@@ -621,7 +621,6 @@ export const seed = {
 /** Foreign keys that don't follow the `<tabla>_id` convention. */
 export const relations = {
   "polizas_amparo.polizas": { table: "polizas", column: "poliza_id" },
-  "polizas_amparo.gaman": { table: "polizas", column: "poliza_id" },
   "polizas_amparo.aura": { table: "polizas", column: "poliza_id" },
   "polizas_amparo.vendedores": { table: "vendedores", column: "vendedor_id" },
   "polizas_amparo.creador": { table: "usuarios", column: "creado_por" },

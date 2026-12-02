@@ -937,7 +937,7 @@ export default function CorteAnalista({ usuario }) {
             <textarea
               value={textoObservacion}
               onChange={(e) => setTextoObservacion(e.target.value)}
-              placeholder="Ej. Falta comprobante de la póliza 3413167, revisar folio T0455…"
+              placeholder="Ej. Falta comprobante de la póliza 5000167, revisar folio T0455…"
               className="w-full h-28 px-3 py-2.5 rounded-xl border border-gray-200 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-300 resize-none"
             />
             <div className="flex items-center justify-end gap-3 mt-5">

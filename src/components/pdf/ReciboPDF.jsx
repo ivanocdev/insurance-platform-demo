@@ -2,7 +2,7 @@ import { Document, Page, View, Text, Image } from "@react-pdf/renderer";
 import AURA_LOGO from "../../assets/AuraLogoOpt.jpg";
 
 const MOCK = {
-  constancia: "3413167-001",
+  constancia: "5000167-001",
   oficina: "AMPARO CENTRO",
   noRecibo: 1,
   asegurado: "ROBERTO DÍAZ RAMOS",
