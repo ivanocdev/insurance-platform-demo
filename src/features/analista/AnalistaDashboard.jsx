@@ -10,6 +10,7 @@ import {
   FileText, Loader2, Clock,
 } from "lucide-react";
 import { hoyISO } from "../../utils/fecha";
+import { useFilasQueCaben } from "../../hooks/useFilasQueCaben";
 
 function fmt$(n) {
   return `$${Number(n || 0).toLocaleString("es-MX", {
@@ -160,6 +161,14 @@ export default function AnalistaDashboard({ usuario }) {
 
   const recientes = pagosPagado.slice(0, 5);
 
+  // Desde md las listas muestran solo las filas completas que caben.
+  const [refPend, filasPend] = useFilasQueCaben(44);
+  const [refAlert, filasAlert] = useFilasQueCaben(59);
+  const [refRec, filasRec] = useFilasQueCaben(44);
+  const pendVisibles = topPendientes.slice(0, filasPend);
+  const alertasVisibles = alertas.slice(0, filasAlert);
+  const recVisibles = recientes.slice(0, filasRec);
+
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-full bg-[#f7f8fa]">
@@ -173,10 +182,10 @@ export default function AnalistaDashboard({ usuario }) {
     {/* Desde md el panel se ajusta a la altura de la pantalla con filas
         proporcionales; en móvil las filas toman la altura de su contenido
         (con fr y altura automática se estiraban hasta ocupar 3 pantallas). */}
-    <div className="max-w-7xl mx-auto h-full p-4 md:p-6 grid gap-[10px] md:[grid-template-rows:2fr_3fr_8fr_7fr]">
+    <div className="max-w-7xl mx-auto h-full p-4 md:p-6 grid gap-[10px] md:[grid-template-rows:auto_3fr_8fr_7fr]">
 
-      {/* ── Fila 1: Header (10%) ───────────────────────────── */}
-      <div className="flex items-center justify-between gap-4 overflow-hidden mb-[10px]">
+      {/* ── Fila 1: Header (alto de su contenido) ─────────── */}
+      <div className="flex items-center justify-between gap-4 pb-1">
         <div>
           <p className="text-xs text-gray-400 first-letter:uppercase">{HOY_LABEL}</p>
           <h1 className="text-xl font-bold text-[#13193a]">
@@ -229,7 +238,7 @@ export default function AnalistaDashboard({ usuario }) {
               <p className="text-[11px] text-gray-400">Pendientes de confirmación</p>
             </div>
 
-            <div className="flex-1 min-h-0 overflow-y-auto">
+            <div ref={refPend} className="flex-1 min-h-0 overflow-hidden">
               {topPendientes.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full gap-1 text-gray-400">
                   <CheckCircle2 className="w-7 h-7 text-emerald-300" />
@@ -237,7 +246,7 @@ export default function AnalistaDashboard({ usuario }) {
                 </div>
               ) : (
                 <div className="divide-y divide-gray-50">
-                  {topPendientes.map(p => {
+                  {pendVisibles.map(p => {
                     const pol = p.polizas;
                     const constancia = pol?.constancia || pol?.numero_poliza || "—";
                     const totalCuotas = pol?.forma_pago === "CONTADO" ? 1 : 4;
@@ -267,7 +276,7 @@ export default function AnalistaDashboard({ usuario }) {
             <div className="px-3 py-1.5 border-t border-gray-50 shrink-0">
               <button onClick={() => navigate("/aura/pagos")}
                 className="flex items-center gap-1 text-xs font-semibold text-[#13193a] hover:underline">
-                Ver todos los pagos <ArrowRight className="w-3.5 h-3.5" />
+                Ver todos los pagos{topPendientes.length > pendVisibles.length ? ` (${topPendientes.length})` : ""} <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -306,7 +315,7 @@ export default function AnalistaDashboard({ usuario }) {
             )}
           </div>
 
-          <div className="flex-1 min-h-0 overflow-y-auto">
+          <div ref={refAlert} className="flex-1 min-h-0 overflow-hidden">
             {alertas.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full gap-1 text-gray-400">
                 <CheckCircle2 className="w-6 h-6 text-emerald-300" />
@@ -314,7 +323,7 @@ export default function AnalistaDashboard({ usuario }) {
               </div>
             ) : (
               <div className="divide-y divide-gray-50">
-                {alertas.map(p => (
+                {alertasVisibles.map(p => (
                   <div key={p.id} className="flex items-start justify-between gap-1 px-3 py-1.5">
                     <div className="min-w-0">
                       <p className="text-xs font-semibold text-[#13193a] truncate">
@@ -335,7 +344,7 @@ export default function AnalistaDashboard({ usuario }) {
           <div className="px-3 py-1.5 border-t border-gray-50 shrink-0">
             <button onClick={() => navigate("/aura/polizas")}
               className="flex items-center gap-1 text-xs font-semibold text-[#13193a] hover:underline">
-              Ver pólizas <ArrowRight className="w-3.5 h-3.5" />
+              Ver pólizas{alertas.length > alertasVisibles.length ? ` (${alertas.length})` : ""} <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
@@ -390,7 +399,7 @@ export default function AnalistaDashboard({ usuario }) {
             <FileText className="w-4 h-4 text-gray-300" />
           </div>
 
-          <div className="flex-1 min-h-0 overflow-y-auto">
+          <div ref={refRec} className="flex-1 min-h-0 overflow-hidden">
             {recientes.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full gap-1 text-gray-400">
                 <Clock className="w-6 h-6 text-gray-200" />
@@ -398,7 +407,7 @@ export default function AnalistaDashboard({ usuario }) {
               </div>
             ) : (
               <div className="divide-y divide-gray-50">
-                {recientes.map(p => {
+                {recVisibles.map(p => {
                   const pol = p.polizas;
                   const constancia = pol?.constancia || pol?.numero_poliza || "—";
                   const totalCuotas = pol?.forma_pago === "CONTADO" ? 1 : 4;
