@@ -170,7 +170,7 @@ export default function OperadorDashboard({ usuario }) {
   }, [usuario]);
 
   return (
-    <div className="h-full flex flex-col p-6 bg-[#f7f8fa] overflow-hidden">
+    <div className="min-h-full flex flex-col p-6 bg-[#f7f8fa] pantalla-alta:h-full pantalla-alta:overflow-hidden">
       <div className="max-w-7xl mx-auto w-full flex-1 min-h-0 flex flex-col gap-4">
 
         {/* ── TOP: saludo + acciones ── */}

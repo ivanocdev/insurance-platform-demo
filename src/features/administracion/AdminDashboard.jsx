@@ -386,7 +386,7 @@ export default function AdminDashboard({ usuario }) {
   ];
 
   return (
-    <div className="h-full flex flex-col p-6 gap-4 bg-[#f7f8fa] overflow-hidden">
+    <div className="min-h-full flex flex-col p-6 gap-4 bg-[#f7f8fa] pantalla-alta:h-full pantalla-alta:overflow-hidden">
       {/* Header */}
       <div className="flex items-start justify-between gap-4 flex-wrap shrink-0">
         <div>

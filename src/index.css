@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Tableros que se ajustan a la altura de la pantalla: solo en escritorio con
+   al menos 800 px de alto. En pantallas más bajas (p. ej. laptops de 768 px)
+   las tarjetas toman la altura de su contenido y la página se desplaza, en
+   lugar de recortar listas y gráficas. */
+@custom-variant pantalla-alta (@media (min-width: 1024px) and (min-height: 800px));
+/* Pantallas bajas (laptops de 768 px o menos): menú lateral más compacto para
+   que todas las opciones quepan sin desplazar una lista sin barra visible. */
+@custom-variant pantalla-baja (@media (max-height: 720px));
+
 /* ── Selects: flecha personalizada con separación del borde derecho ─────────
    Elimina la flecha nativa del browser (appearance: none) y la reemplaza con
    una SVG chevron posicionada a 0.625rem del borde, no pegada al extremo.
