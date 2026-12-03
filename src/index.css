@@ -72,3 +72,17 @@
     overflow-y: auto !important;
   }
 }
+/* ============================================================
+   TABLAS EN TABLET Y MÓVIL
+
+   Las tablas viven en contenedores con scroll horizontal, pero sus
+   celdas se partían: números de póliza "01260100000001-/01", folios
+   "S-26-/00001" y nombres en tres líneas. Debajo de 1024 px las
+   celdas no se cortan y la tabla se desplaza dentro de su contenedor.
+   ============================================================ */
+@media (max-width: 1023px) {
+  .overflow-x-auto > table th,
+  .overflow-x-auto > table td {
+    white-space: nowrap;
+  }
+}
