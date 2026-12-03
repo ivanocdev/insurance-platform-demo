@@ -21,11 +21,6 @@ function fmt$(n) {
   );
 }
 
-function codigoOperador(nombre = "") {
-  const c = nombre.trim().slice(0, 3).toUpperCase();
-  return c || "???";
-}
-
 function esRenovada(constancia, numeroPoliza) {
   const m = (constancia || numeroPoliza || "").match(/-(\d+)$/);
   return !!(m && parseInt(m[1], 10) >= 2);
@@ -78,7 +73,7 @@ export default function ProduccionPorOficina({
       const key = esZapata ? `z-${p.creado_por}` : p.oficina_id;
       const nombreOf = p.oficinas?.nombre ?? "Sin oficina";
       const label = esZapata
-        ? `${nombreOf} - OP${codigoOperador(p.usuarios?.nombre)}`
+        ? `${nombreOf} · ${p.usuarios?.nombre?.trim() || "Sin operador"}`
         : nombreOf;
 
       if (!mapa.has(key))
