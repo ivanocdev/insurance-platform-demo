@@ -100,7 +100,7 @@ export function CabineroDashboard({ usuario }) {
   ];
 
   return (
-    <div className="h-full overflow-y-auto bg-[#f7f8fa]">
+    <div className="min-h-full bg-[#f7f8fa]">
       <div className="max-w-7xl mx-auto p-6 space-y-5">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 flex-wrap">

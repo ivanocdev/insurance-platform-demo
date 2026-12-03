@@ -303,7 +303,7 @@ export default function AnalistaRenovaciones() {
     "text-xs border border-gray-200 rounded-xl px-2.5 py-1.5 text-gray-600 bg-white focus:outline-none focus:ring-2 focus:ring-[#13193a]/15 max-w-[160px]";
 
   return (
-    <div className="h-full flex flex-col p-6 bg-gray-50 gap-5">
+    <div className="min-h-full flex flex-col p-6 bg-gray-50 gap-5">
       {/* Encabezado */}
       <div className="flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-[#13193a] flex items-center justify-center shrink-0">
@@ -396,7 +396,7 @@ export default function AnalistaRenovaciones() {
         </div>
       )}
 
-      <div className="flex-1 min-h-0 flex flex-col bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="flex flex-col bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         {/* Filtros */}
         <div className="flex flex-wrap items-end justify-between gap-3 px-5 py-3 border-b border-gray-100">
           <div className="flex flex-wrap items-end gap-2">
@@ -492,7 +492,7 @@ export default function AnalistaRenovaciones() {
         </div>
 
         {/* Tabla */}
-        <div className="flex-1 min-h-0 overflow-auto">
+        <div className="overflow-x-auto">
           {cargando ? (
             <div className="flex items-center justify-center py-16 gap-3 text-gray-400">
               <Loader2 className="animate-spin w-5 h-5" />
