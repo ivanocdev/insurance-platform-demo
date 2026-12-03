@@ -895,344 +895,351 @@ function ModalDesglose({ s, ajustadores, carga, onClose, onReasignar }) {
 
   return (
     <>
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    {/* Sin scroll dentro de la ventana: si el contenido no cabe, se desplaza la capa completa. */}
+    <div className="fixed inset-0 z-50 overflow-y-auto"
       style={{ backdropFilter:"blur(8px)", backgroundColor:"rgba(10,15,40,0.55)" }}
       onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl flex flex-col"
-        style={{ height:"90vh", maxHeight:"780px" }}
-        onClick={e => e.stopPropagation()}>
+      <div className="min-h-full flex items-center justify-center p-4">
+        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl flex flex-col min-h-[min(34rem,calc(100dvh-2rem))]"
+          onClick={e => e.stopPropagation()}>
 
-        {/* Header */}
-        <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100 shrink-0">
-          <div className="w-9 h-9 rounded-xl bg-[#13193a]/8 flex items-center justify-center shrink-0">
-            <svg className="w-5 h-5 text-[#13193a]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-            </svg>
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="text-sm font-bold text-[#13193a] font-mono">{s.folio}</h2>
-              <span className={`inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${STATUS_CLS[s.estatus] ?? STATUS_CLS["Reportado"]}`}>{s.estatus}</span>
+          {/* Header */}
+          <div className="flex items-center gap-3 px-6 py-4 border-b border-gray-100 shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#13193a]/8 flex items-center justify-center shrink-0">
+              <svg className="w-5 h-5 text-[#13193a]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+              </svg>
             </div>
-            <p className="text-xs text-gray-400 mt-0.5">{s.asegurado} · {s.vehiculo} · {s.fecha}</p>
-          </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-400 shrink-0">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
-
-        {/* Tabs */}
-        <div className="flex border-b border-gray-100 px-2 shrink-0 overflow-x-auto">
-          {TABS.map(t => (
-            <button key={t.k} onClick={() => setTabActivo(t.k)}
-              className={`flex items-center gap-1.5 px-4 py-3 text-sm font-semibold border-b-2 whitespace-nowrap transition-all ${
-                tabActivo === t.k ? "border-[#13193a] text-[#13193a]" : "border-transparent text-gray-400 hover:text-gray-600"
-              }`}>
-              {t.l}
-              {t.badge && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"/>}
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h2 className="text-sm font-bold text-[#13193a] font-mono">{s.folio}</h2>
+                <span className={`inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${STATUS_CLS[s.estatus] ?? STATUS_CLS["Reportado"]}`}>{s.estatus}</span>
+              </div>
+              <p className="text-xs text-gray-400 mt-0.5 truncate" title={`${s.fecha} · ${s.asegurado} · ${s.vehiculo}`}>{s.fecha} · {s.asegurado} · {s.vehiculo}</p>
+            </div>
+            <button onClick={onClose} className="w-8 h-8 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-400 shrink-0">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
-          ))}
-        </div>
+          </div>
 
-        {/* Contenido */}
-        <div className="flex-1 overflow-y-auto p-6">
-
-          {/* ── TAB: INFORMACIÓN ── */}
-          {tabActivo === "info" && (
-            <div className="space-y-5">
-              {s.estatus === "Cerrado" && (
-                <div>
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Archivos del siniestro</p>
-                  <DescargaDocumentosSiniestro siniestroId={s.id} />
-                </div>
-              )}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div className="space-y-3">
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Datos del siniestro</p>
-                  {[["Tipo",s.tipo],["Fecha",s.fecha],["Ubicación",s.ubicacion||"No especificada"],["Descripción",s.descripcion||"Sin descripción"],["Daños",s.danos||"-"]].map(([l,v]) => (
-                    <div key={l} className="flex flex-col gap-0.5 py-2 border-b border-gray-50 last:border-0">
-                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">{l}</p>
-                      <p className="text-xs text-gray-700 leading-relaxed">{v}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="space-y-3">
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Asegurado y póliza</p>
-                  {[["Asegurado",s.asegurado],["Teléfono",s.telefono],["Vehículo",s.vehiculo],["Póliza",s.polizaConstancia],["Cobertura",s.cobertura]].map(([l,v]) => (
-                    <div key={l} className="flex flex-col gap-0.5 py-2 border-b border-gray-50 last:border-0">
-                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">{l}</p>
-                      <p className="text-xs text-gray-700 font-semibold">{v || "—"}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {terceros.length > 0 && (
-                <div>
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Terceros / Afectados</p>
-                  <div className="space-y-3">
-                    {terceros.map((t) => (
-                      <div key={t.id} className="p-4 rounded-xl border border-gray-200 bg-gray-50 space-y-2">
-                        <div className="flex items-start justify-between gap-3 flex-wrap">
-                          <div>
-                            <p className="text-sm font-semibold text-gray-800">{t.propietario_nombre || "-"}</p>
-                            <p className="text-[11px] text-gray-500 mt-0.5">{t.propietario_domicilio || "-"} · {t.propietario_telefono || "-"}</p>
-                          </div>
-                          {t.monto_estimado_dano != null && (
-                            <span className="text-xs font-bold text-[#13193a] bg-white border border-gray-200 px-2.5 py-1 rounded-full tabular-nums shrink-0">
-                              ${Number(t.monto_estimado_dano).toLocaleString("es-MX")} est.
-                            </span>
-                          )}
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-2 border-t border-gray-200">
-                          <div>
-                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Vehículo</p>
-                            <p className="text-xs text-gray-700">{[t.vehiculo_desc, t.vehiculo_color, t.vehiculo_modelo].filter(Boolean).join(" · ") || "-"} {t.vehiculo_placas ? `(${t.vehiculo_placas})` : ""}</p>
-                          </div>
-                          <div>
-                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Aseguradora / Póliza</p>
-                            <p className="text-xs text-gray-700">{t.aseguradora_nombre || "-"} {t.poliza_tercero ? `· ${t.poliza_tercero}` : ""}</p>
-                          </div>
-                          <div className="sm:col-span-2">
-                            <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Daños</p>
-                            <p className="text-xs text-gray-700">{t.descripcion_dano || "-"}</p>
-                          </div>
-                          {t.declaracion && (
-                            <div className="sm:col-span-2">
-                              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Declaración</p>
-                              <p className="text-xs text-gray-600 leading-relaxed">{t.declaracion}</p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Ajustador asignado</p>
-                {s.ajustador ? (
-                  <div className="flex items-center gap-3">
-                    <p className="text-sm font-semibold text-[#13193a]">{s.ajustador}</p>
-                    {fotoLlegada && (
-                      <button onClick={() => setCarousel({ imgs: [fotoLlegada], idx: 0 })}
-                        title="Ver foto de llegada"
-                        className="w-9 h-9 rounded-lg overflow-hidden shrink-0 border-2 border-gray-200 hover:border-[#13193a]/40 transition-all">
-                        <img src={fotoLlegada.signedUrl} className="w-full h-full object-cover" alt="Foto arribo" />
-                      </button>
-                    )}
-                  </div>
-                ) : (
-                  <p className="text-sm text-red-500 font-semibold">Sin asignar</p>
-                )}
-              </div>
-
-              {/* Evidencia fotográfica — en vivo, conforme el ajustador va subiendo */}
-              <div>
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Evidencia fotográfica</p>
-                  <div className="flex items-center gap-2">
-                    {loadingEvid && <div className="w-3 h-3 border border-gray-300 border-t-gray-500 rounded-full animate-spin" />}
-                    <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
-                      {/* La foto de llegada no cuenta aquí — ya se muestra junto al ajustador asignado. */}
-                      {evidencias.filter((e) => e.tipo !== "llegada").length} foto{evidencias.filter((e) => e.tipo !== "llegada").length !== 1 ? "s" : ""}
-                    </span>
-                  </div>
-                </div>
-                {!loadingEvid && evidencias.length === 0 ? (
-                  <p className="text-xs text-gray-400">Sin evidencia subida aún</p>
-                ) : (
-                  <div className="space-y-2">
-                    {participantesEvid.map((pid) => (
-                      <AcordeonParticipanteEvidencia
-                        key={pid}
-                        id={pid}
-                        evidencias={evidencias.filter((e) => e.participante === pid)}
-                        onVerCarrusel={(imgs) => setCarousel({ imgs, idx: 0 })}
-                      />
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Acceso a costos */}
-              <button onClick={() => setTabActivo("costos")}
-                className="w-full flex items-center gap-4 p-4 rounded-xl border border-gray-200 hover:bg-gray-50 transition-all text-left">
-                <div className="w-9 h-9 rounded-xl border border-gray-200 flex items-center justify-center shrink-0">
-                  <svg className="w-5 h-5 text-[#13193a]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                  </svg>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-[#13193a]">Costos del siniestro</p>
-                  {totalesCostos.total > 0 ? (
-                    <p className="text-xs text-gray-400 mt-0.5">
-                      Pagado: <span className="text-emerald-600 font-semibold">${totalesCostos.pagado.toLocaleString("es-MX")}</span>
-                      {totalesCostos.pendiente > 0 && <> · Pendiente: <span className="text-amber-600 font-semibold">${totalesCostos.pendiente.toLocaleString("es-MX")}</span></>}
-                      {" · "}Total: <span className="text-[#13193a] font-bold">${totalesCostos.total.toLocaleString("es-MX")}</span>
-                    </p>
-                  ) : (
-                    <p className="text-xs text-gray-400 mt-0.5">Sin costos registrados · Toca para agregar</p>
-                  )}
-                </div>
-                <svg className="w-4 h-4 text-gray-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
-                </svg>
+          {/* Tabs */}
+          <div className="flex border-b border-gray-100 px-2 shrink-0 overflow-x-auto">
+            {TABS.map(t => (
+              <button key={t.k} onClick={() => setTabActivo(t.k)}
+                className={`flex items-center gap-1.5 px-4 py-3 text-sm font-semibold border-b-2 whitespace-nowrap transition-all ${
+                  tabActivo === t.k ? "border-[#13193a] text-[#13193a]" : "border-transparent text-gray-400 hover:text-gray-600"
+                }`}>
+                {t.l}
+                {t.badge && <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"/>}
               </button>
-            </div>
-          )}
+            ))}
+          </div>
 
-          {/* ── TAB: TIMELINE ── */}
-          {tabActivo === "timeline" && (
-            <div className="space-y-1">
-              <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">Historial del caso</p>
-              {PASOS_TIMELINE.map((paso, i) => {
-                const ev = historial.find((h) => h.estatus_nuevo === paso.estatus);
-                const listo = !!ev;
-                const esUltimo = i === PASOS_TIMELINE.length - 1;
-                return (
-                  <div key={paso.estatus} className="flex gap-4">
-                    <div className="flex flex-col items-center shrink-0">
-                      <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${listo ? "bg-[#13193a]" : "bg-gray-200"}`}>
-                        {listo && (
-                          <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/>
-                          </svg>
-                        )}
-                      </div>
-                      {!esUltimo && <div className={`w-px flex-1 my-1 ${listo ? "bg-[#13193a]" : "bg-gray-200"}`}/>}
-                    </div>
-                    <div className="pb-4 flex-1">
-                      <p className={`text-xs font-semibold ${listo ? "text-gray-800" : "text-gray-400"}`}>{paso.label}</p>
-                      {ev ? (
-                        <p className="text-[11px] text-gray-400 mt-0.5">
-                          {ev.cambiado_at ? new Date(ev.cambiado_at).toLocaleString("es-MX") : "-"}{ev.notas ? ` · ${ev.notas}` : ""}
-                        </p>
-                      ) : (
-                        <p className="text-[11px] text-gray-300 mt-0.5">Aún no llega a este punto</p>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+          {/* Contenido */}
+          <div className="flex-1 p-6">
 
-          {/* ── TAB: COSTOS ── */}
-          {tabActivo === "costos" && (
-            <TabCostos siniestroId={s.id} costos={costos} onCostosChange={setCostos} />
-          )}
-
-          {/* ── TAB: ACCIONES ── */}
-          {tabActivo === "acciones" && (
-            <div className="space-y-5">
-              {/* Reasignar */}
-              <div className="border border-gray-200 rounded-xl p-4">
-                <div className="flex items-center justify-between mb-3">
+            {/* ── TAB: INFORMACIÓN ── */}
+            {tabActivo === "info" && (
+              <div className="space-y-5">
+                {s.estatus === "Cerrado" && (
                   <div>
-                    <p className="text-sm font-semibold text-[#13193a]">Ajustador asignado</p>
-                    <p className="text-xs text-gray-400 mt-0.5">
-                      {s.ajustador ? s.ajustador : <span className="text-red-500">Sin asignar</span>}
-                    </p>
-                  </div>
-                  <button onClick={() => setModoReasig(!modoReasig)}
-                    className="text-xs font-semibold text-[#13193a] border border-[#13193a]/20 px-3 py-1.5 rounded-xl hover:bg-[#13193a]/5 transition-all">
-                    {s.ajustador ? "Reasignar" : "Asignar"}
-                  </button>
-                </div>
-                {modoReasig && (
-                  <div className="space-y-3 pt-3 border-t border-gray-100">
-                    <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Selecciona ajustador</p>
-                    <div className="space-y-2">
-                      {ajustadores.map(aj => {
-                        const activos = carga[aj.id] ?? 0;
-                        const disponible = activos < MAX_ACTIVOS;
-                        return (
-                          <button key={aj.id} onClick={() => disponible && setAjSel(aj.id)} disabled={!disponible}
-                            className={["w-full flex items-center gap-3 p-3 rounded-xl border-2 text-left transition-all",
-                              ajSel===aj.id ? "border-[#13193a] bg-[#13193a]/5" : disponible ? "border-gray-200 hover:border-gray-300 bg-white" : "border-gray-100 bg-gray-50 opacity-50 cursor-not-allowed",
-                            ].join(" ")}>
-                            <div className="w-8 h-8 rounded-full bg-[#13193a] text-white flex items-center justify-center text-xs font-bold shrink-0">
-                              {aj.nombre.split(" ").map(w=>w[0]).join("").slice(0,2)}
-                            </div>
-                            <div className="flex-1">
-                              <p className="text-xs font-semibold text-[#13193a]">{aj.nombre}</p>
-                              <div className="flex items-center gap-2 mt-0.5">
-                                <div className="flex gap-0.5">
-                                  {Array.from({length:MAX_ACTIVOS}).map((_,i)=>(
-                                    <div key={i} className={`w-2.5 h-2.5 rounded-full ${i<activos?"bg-[#13193a]":"bg-gray-200"}`}/>
-                                  ))}
-                                </div>
-                                <p className="text-[10px] text-gray-400">{activos}/{MAX_ACTIVOS} activos</p>
-                              </div>
-                            </div>
-                            {!disponible && <span className="text-[10px] text-red-500 font-semibold">Lleno</span>}
-                            {ajSel===aj.id && (
-                              <svg className="w-4 h-4 text-[#13193a] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {errorAsig && <p className="text-xs text-red-500 font-semibold">{errorAsig}</p>}
-                    <button onClick={confirmarReasig} disabled={!ajSel||procesando}
-                      className="w-full py-2.5 rounded-xl bg-[#13193a] hover:bg-[#1e2a50] text-white text-sm font-bold disabled:opacity-40 transition-all">
-                      {procesando ? "Asignando..." : "Confirmar asignación"}
-                    </button>
+                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Archivos del siniestro</p>
+                    <DescargaDocumentosSiniestro siniestroId={s.id} />
                   </div>
                 )}
-              </div>
-
-              {/* Canalizar jurídico — próximamente */}
-              <div className="border border-purple-200 rounded-xl p-4 opacity-70">
-                <div className="flex items-center justify-between mb-3">
+                {/* Campos cortos en pareja y los largos a todo el ancho de su columna */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <p className="text-sm font-semibold text-[#13193a]">Canalizar a asistencia jurídica</p>
-                    <p className="text-xs text-gray-400 mt-0.5">Derivar a abogado o asistencia legal</p>
-                  </div>
-                  <button onClick={() => setModoCanaliz(!modoCanaliz)}
-                    className="text-xs font-semibold text-purple-700 border border-purple-200 px-3 py-1.5 rounded-xl hover:bg-purple-50 transition-all">
-                    Canalizar
-                  </button>
-                </div>
-                {modoCanaliz && (
-                  <div className="space-y-3 pt-3 border-t border-purple-100">
-                    <AvisoProximamente>
-                      Próximamente — la canalización a jurídico está en desarrollo y todavía no se guarda en la base de datos.
-                    </AvisoProximamente>
-                    <div className="flex flex-wrap gap-2">
-                      {TIPOS_CANALIZ.map(t => (
-                        <button key={t} disabled onClick={() => setTipoCanaliz(t)}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-semibold border-2 cursor-not-allowed transition-all ${
-                            tipoCanaliz===t ? "bg-[#13193a] text-white border-[#13193a]" : "bg-white text-gray-400 border-gray-200"
-                          }`}>{t}</button>
+                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-1">Datos del siniestro</p>
+                    <div className="grid grid-cols-2 gap-x-4">
+                      {[["Tipo",s.tipo],["Fecha",s.fecha],["Ubicación",s.ubicacion||"No especificada",true],["Descripción",s.descripcion||"Sin descripción",true],["Daños",s.danos||"-",true]].map(([l,v,ancho]) => (
+                        <div key={l} className={`flex flex-col gap-0.5 py-2 border-b border-gray-50 ${ancho ? "col-span-2" : ""}`}>
+                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">{l}</p>
+                          <p className="text-xs text-gray-700 leading-relaxed">{v}</p>
+                        </div>
                       ))}
                     </div>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-1">Asegurado y póliza</p>
+                    <div className="grid grid-cols-2 gap-x-4">
+                      {[["Asegurado",s.asegurado,true],["Teléfono",s.telefono],["Cobertura",s.cobertura],["Vehículo",s.vehiculo,true],["Póliza",s.polizaConstancia,true]].map(([l,v,ancho]) => (
+                        <div key={l} className={`flex flex-col gap-0.5 py-2 border-b border-gray-50 ${ancho ? "col-span-2" : ""}`}>
+                          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">{l}</p>
+                          <p className="text-xs text-gray-700 font-semibold">{v || "—"}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {terceros.length > 0 && (
+                  <div>
+                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">Terceros / Afectados</p>
+                    <div className="space-y-3">
+                      {terceros.map((t) => (
+                        <div key={t.id} className="p-4 rounded-xl border border-gray-200 bg-gray-50 space-y-2">
+                          <div className="flex items-start justify-between gap-3 flex-wrap">
+                            <div>
+                              <p className="text-sm font-semibold text-gray-800">{t.propietario_nombre || "-"}</p>
+                              <p className="text-[11px] text-gray-500 mt-0.5">{t.propietario_domicilio || "-"} · {t.propietario_telefono || "-"}</p>
+                            </div>
+                            {t.monto_estimado_dano != null && (
+                              <span className="text-xs font-bold text-[#13193a] bg-white border border-gray-200 px-2.5 py-1 rounded-full tabular-nums shrink-0">
+                                ${Number(t.monto_estimado_dano).toLocaleString("es-MX")} est.
+                              </span>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 pt-2 border-t border-gray-200">
+                            <div>
+                              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Vehículo</p>
+                              <p className="text-xs text-gray-700">{[t.vehiculo_desc, t.vehiculo_color, t.vehiculo_modelo].filter(Boolean).join(" · ") || "-"} {t.vehiculo_placas ? `(${t.vehiculo_placas})` : ""}</p>
+                            </div>
+                            <div>
+                              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Aseguradora / Póliza</p>
+                              <p className="text-xs text-gray-700">{t.aseguradora_nombre || "-"} {t.poliza_tercero ? `· ${t.poliza_tercero}` : ""}</p>
+                            </div>
+                            <div className="sm:col-span-2">
+                              <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Daños</p>
+                              <p className="text-xs text-gray-700">{t.descripcion_dano || "-"}</p>
+                            </div>
+                            {t.declaracion && (
+                              <div className="sm:col-span-2">
+                                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">Declaración</p>
+                                <p className="text-xs text-gray-600 leading-relaxed">{t.declaracion}</p>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div>
+                  <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">Ajustador asignado</p>
+                  {s.ajustador ? (
+                    <div className="flex items-center gap-3">
+                      <p className="text-sm font-semibold text-[#13193a]">{s.ajustador}</p>
+                      {fotoLlegada && (
+                        <button onClick={() => setCarousel({ imgs: [fotoLlegada], idx: 0 })}
+                          title="Ver foto de llegada"
+                          className="w-9 h-9 rounded-lg overflow-hidden shrink-0 border-2 border-gray-200 hover:border-[#13193a]/40 transition-all">
+                          <img src={fotoLlegada.signedUrl} className="w-full h-full object-cover" alt="Foto arribo" />
+                        </button>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-sm text-red-500 font-semibold">Sin asignar</p>
+                  )}
+                </div>
+
+                {/* Evidencia fotográfica — en vivo, conforme el ajustador va subiendo */}
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">Evidencia fotográfica</p>
+                    <div className="flex items-center gap-2">
+                      {loadingEvid && <div className="w-3 h-3 border border-gray-300 border-t-gray-500 rounded-full animate-spin" />}
+                      <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
+                        {/* La foto de llegada no cuenta aquí — ya se muestra junto al ajustador asignado. */}
+                        {evidencias.filter((e) => e.tipo !== "llegada").length} foto{evidencias.filter((e) => e.tipo !== "llegada").length !== 1 ? "s" : ""}
+                      </span>
+                    </div>
+                  </div>
+                  {!loadingEvid && evidencias.length === 0 ? (
+                    <p className="text-xs text-gray-400">Sin evidencia subida aún</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {participantesEvid.map((pid) => (
+                        <AcordeonParticipanteEvidencia
+                          key={pid}
+                          id={pid}
+                          evidencias={evidencias.filter((e) => e.participante === pid)}
+                          onVerCarrusel={(imgs) => setCarousel({ imgs, idx: 0 })}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Acceso a costos */}
+                <button onClick={() => setTabActivo("costos")}
+                  className="w-full flex items-center gap-4 p-4 rounded-xl border border-gray-200 hover:bg-gray-50 transition-all text-left">
+                  <div className="w-9 h-9 rounded-xl border border-gray-200 flex items-center justify-center shrink-0">
+                    <svg className="w-5 h-5 text-[#13193a]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-[#13193a]">Costos del siniestro</p>
+                    {totalesCostos.total > 0 ? (
+                      <p className="text-xs text-gray-400 mt-0.5">
+                        Pagado: <span className="text-emerald-600 font-semibold">${totalesCostos.pagado.toLocaleString("es-MX")}</span>
+                        {totalesCostos.pendiente > 0 && <> · Pendiente: <span className="text-amber-600 font-semibold">${totalesCostos.pendiente.toLocaleString("es-MX")}</span></>}
+                        {" · "}Total: <span className="text-[#13193a] font-bold">${totalesCostos.total.toLocaleString("es-MX")}</span>
+                      </p>
+                    ) : (
+                      <p className="text-xs text-gray-400 mt-0.5">Sin costos registrados · Toca para agregar</p>
+                    )}
+                  </div>
+                  <svg className="w-4 h-4 text-gray-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+                  </svg>
+                </button>
+              </div>
+            )}
+
+            {/* ── TAB: TIMELINE ── */}
+            {tabActivo === "timeline" && (
+              <div className="space-y-1">
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-4">Historial del caso</p>
+                {PASOS_TIMELINE.map((paso, i) => {
+                  const ev = historial.find((h) => h.estatus_nuevo === paso.estatus);
+                  const listo = !!ev;
+                  const esUltimo = i === PASOS_TIMELINE.length - 1;
+                  return (
+                    <div key={paso.estatus} className="flex gap-4">
+                      <div className="flex flex-col items-center shrink-0">
+                        <div className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 ${listo ? "bg-[#13193a]" : "bg-gray-200"}`}>
+                          {listo && (
+                            <svg className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/>
+                            </svg>
+                          )}
+                        </div>
+                        {!esUltimo && <div className={`w-px flex-1 my-1 ${listo ? "bg-[#13193a]" : "bg-gray-200"}`}/>}
+                      </div>
+                      <div className="pb-4 flex-1">
+                        <p className={`text-xs font-semibold ${listo ? "text-gray-800" : "text-gray-400"}`}>{paso.label}</p>
+                        {ev ? (
+                          <p className="text-[11px] text-gray-400 mt-0.5">
+                            {ev.cambiado_at ? new Date(ev.cambiado_at).toLocaleString("es-MX") : "-"}{ev.notas ? ` · ${ev.notas}` : ""}
+                          </p>
+                        ) : (
+                          <p className="text-[11px] text-gray-300 mt-0.5">Aún no llega a este punto</p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* ── TAB: COSTOS ── */}
+            {tabActivo === "costos" && (
+              <TabCostos siniestroId={s.id} costos={costos} onCostosChange={setCostos} />
+            )}
+
+            {/* ── TAB: ACCIONES ── */}
+            {tabActivo === "acciones" && (
+              <div className="space-y-5">
+                {/* Reasignar */}
+                <div className="border border-gray-200 rounded-xl p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <p className="text-sm font-semibold text-[#13193a]">Ajustador asignado</p>
+                      <p className="text-xs text-gray-400 mt-0.5">
+                        {s.ajustador ? s.ajustador : <span className="text-red-500">Sin asignar</span>}
+                      </p>
+                    </div>
+                    <button onClick={() => setModoReasig(!modoReasig)}
+                      className="text-xs font-semibold text-[#13193a] border border-[#13193a]/20 px-3 py-1.5 rounded-xl hover:bg-[#13193a]/5 transition-all">
+                      {s.ajustador ? "Reasignar" : "Asignar"}
+                    </button>
+                  </div>
+                  {modoReasig && (
+                    <div className="space-y-3 pt-3 border-t border-gray-100">
+                      <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wide">Selecciona ajustador</p>
+                      <div className="space-y-2">
+                        {ajustadores.map(aj => {
+                          const activos = carga[aj.id] ?? 0;
+                          const disponible = activos < MAX_ACTIVOS;
+                          return (
+                            <button key={aj.id} onClick={() => disponible && setAjSel(aj.id)} disabled={!disponible}
+                              className={["w-full flex items-center gap-3 p-3 rounded-xl border-2 text-left transition-all",
+                                ajSel===aj.id ? "border-[#13193a] bg-[#13193a]/5" : disponible ? "border-gray-200 hover:border-gray-300 bg-white" : "border-gray-100 bg-gray-50 opacity-50 cursor-not-allowed",
+                              ].join(" ")}>
+                              <div className="w-8 h-8 rounded-full bg-[#13193a] text-white flex items-center justify-center text-xs font-bold shrink-0">
+                                {aj.nombre.split(" ").map(w=>w[0]).join("").slice(0,2)}
+                              </div>
+                              <div className="flex-1">
+                                <p className="text-xs font-semibold text-[#13193a]">{aj.nombre}</p>
+                                <div className="flex items-center gap-2 mt-0.5">
+                                  <div className="flex gap-0.5">
+                                    {Array.from({length:MAX_ACTIVOS}).map((_,i)=>(
+                                      <div key={i} className={`w-2.5 h-2.5 rounded-full ${i<activos?"bg-[#13193a]":"bg-gray-200"}`}/>
+                                    ))}
+                                  </div>
+                                  <p className="text-[10px] text-gray-400">{activos}/{MAX_ACTIVOS} activos</p>
+                                </div>
+                              </div>
+                              {!disponible && <span className="text-[10px] text-red-500 font-semibold">Lleno</span>}
+                              {ajSel===aj.id && (
+                                <svg className="w-4 h-4 text-[#13193a] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/></svg>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {errorAsig && <p className="text-xs text-red-500 font-semibold">{errorAsig}</p>}
+                      <button onClick={confirmarReasig} disabled={!ajSel||procesando}
+                        className="w-full py-2.5 rounded-xl bg-[#13193a] hover:bg-[#1e2a50] text-white text-sm font-bold disabled:opacity-40 transition-all">
+                        {procesando ? "Asignando..." : "Confirmar asignación"}
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Canalizar jurídico — próximamente */}
+                <div className="border border-purple-200 rounded-xl p-4 opacity-70">
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <p className="text-sm font-semibold text-[#13193a]">Canalizar a asistencia jurídica</p>
+                      <p className="text-xs text-gray-400 mt-0.5">Derivar a abogado o asistencia legal</p>
+                    </div>
+                    <button onClick={() => setModoCanaliz(!modoCanaliz)}
+                      className="text-xs font-semibold text-purple-700 border border-purple-200 px-3 py-1.5 rounded-xl hover:bg-purple-50 transition-all">
+                      Canalizar
+                    </button>
+                  </div>
+                  {modoCanaliz && (
+                    <div className="space-y-3 pt-3 border-t border-purple-100">
+                      <AvisoProximamente>
+                        Próximamente — la canalización a jurídico está en desarrollo y todavía no se guarda en la base de datos.
+                      </AvisoProximamente>
+                      <div className="flex flex-wrap gap-2">
+                        {TIPOS_CANALIZ.map(t => (
+                          <button key={t} disabled onClick={() => setTipoCanaliz(t)}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border-2 cursor-not-allowed transition-all ${
+                              tipoCanaliz===t ? "bg-[#13193a] text-white border-[#13193a]" : "bg-white text-gray-400 border-gray-200"
+                            }`}>{t}</button>
+                        ))}
+                      </div>
+                      <button disabled
+                        className="w-full py-2.5 rounded-xl bg-[#13193a]/40 text-white text-sm font-bold cursor-not-allowed transition-all">
+                        Confirmar canalización
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Cerrar caso — próximamente */}
+                {s.estatus !== "Cerrado" && (
+                  <div className="border border-emerald-200 rounded-xl p-4 opacity-70">
+                    <p className="text-sm font-semibold text-[#13193a] mb-1">Cerrar caso</p>
+                    <p className="text-xs text-gray-400 mb-3">Marcar como completado y generar cierre de expediente.</p>
+                    <AvisoProximamente>
+                      Próximamente — el cierre manual desde supervisión está en desarrollo. El cierre real lo hace el ajustador al finalizar su flujo.
+                    </AvisoProximamente>
                     <button disabled
-                      className="w-full py-2.5 rounded-xl bg-[#13193a]/40 text-white text-sm font-bold cursor-not-allowed transition-all">
-                      Confirmar canalización
+                      className="w-full mt-3 py-2.5 rounded-xl bg-[#13193a]/40 text-white text-sm font-bold cursor-not-allowed transition-all">
+                      Confirmar cierre del caso
                     </button>
                   </div>
                 )}
               </div>
-
-              {/* Cerrar caso — próximamente */}
-              {s.estatus !== "Cerrado" && (
-                <div className="border border-emerald-200 rounded-xl p-4 opacity-70">
-                  <p className="text-sm font-semibold text-[#13193a] mb-1">Cerrar caso</p>
-                  <p className="text-xs text-gray-400 mb-3">Marcar como completado y generar cierre de expediente.</p>
-                  <AvisoProximamente>
-                    Próximamente — el cierre manual desde supervisión está en desarrollo. El cierre real lo hace el ajustador al finalizar su flujo.
-                  </AvisoProximamente>
-                  <button disabled
-                    className="w-full mt-3 py-2.5 rounded-xl bg-[#13193a]/40 text-white text-sm font-bold cursor-not-allowed transition-all">
-                    Confirmar cierre del caso
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </div>
