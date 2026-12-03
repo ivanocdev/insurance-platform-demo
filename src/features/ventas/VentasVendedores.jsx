@@ -4,6 +4,7 @@
 // Perfil detallado con historial, coberturas más vendidas, ranking
 // ============================================================
 import { useState } from "react";
+import { Phone, Mail } from "lucide-react";
 
 const OFICINAS = [
   "Todas",
@@ -358,9 +359,15 @@ function PerfilModal({ v, onClose }) {
             <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
               Contacto
             </p>
-            <div className="flex gap-4 text-xs text-gray-600">
-              <span>📞 {v.telefono}</span>
-              <span>✉️ {v.email}</span>
+            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-gray-600">
+              <span className="inline-flex items-center gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-gray-400" aria-hidden="true" />
+                {v.telefono}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Mail className="w-3.5 h-3.5 text-gray-400" aria-hidden="true" />
+                {v.email}
+              </span>
             </div>
           </div>
         </div>
