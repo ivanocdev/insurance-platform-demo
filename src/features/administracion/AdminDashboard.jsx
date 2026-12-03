@@ -390,7 +390,7 @@ export default function AdminDashboard({ usuario }) {
       {/* Header */}
       <div className="flex items-start justify-between gap-4 flex-wrap shrink-0">
         <div>
-          <p className="text-xs text-gray-400 capitalize">{HOY}</p>
+          <p className="text-xs text-gray-400 first-letter:uppercase">{HOY}</p>
           <h1 className="text-2xl font-bold text-[#13193a] mt-0.5">
             {saludo}, <span className="font-light">{usuario?.nombre ?? "Administrador"}</span>
           </h1>
@@ -466,7 +466,7 @@ export default function AdminDashboard({ usuario }) {
         {/* Resumen del mes — donut por estado, compacto */}
         <div className="col-span-12 lg:col-span-3 min-h-0 bg-white rounded-2xl border border-gray-100 overflow-hidden flex flex-col">
           <div className="px-5 py-4 border-b border-gray-50 shrink-0">
-            <p className="text-sm font-bold text-[#13193a] capitalize">Resumen de {mesNombre} — pólizas</p>
+            <p className="text-sm font-bold text-[#13193a]">Resumen de {mesNombre} — pólizas</p>
           </div>
           <div className="flex-1 min-h-0 flex flex-col items-center justify-center gap-3 px-5 py-4">
             {cargando ? (

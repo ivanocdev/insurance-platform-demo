@@ -24,7 +24,7 @@ export function CabineroDashboard({ usuario }) {
         {/* Header */}
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <p className="text-xs text-gray-400 capitalize">{HOY}</p>
+            <p className="text-xs text-gray-400 first-letter:uppercase">{HOY}</p>
             <h1 className="text-2xl font-bold text-[#13193a] mt-0.5">
               {saludo},{" "}
               <span className="font-light">{usuario?.nombre ?? "Cabinero"}</span>

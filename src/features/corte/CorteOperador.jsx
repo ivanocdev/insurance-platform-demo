@@ -939,7 +939,7 @@ export default function CorteOperador({
             <span className="text-xs font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
               {oficina}
             </span>
-            <span className="text-xs text-gray-400 capitalize">
+            <span className="inline-block text-xs text-gray-400 first-letter:uppercase">
               {fechaLabel}
             </span>
             <span className="text-xs text-gray-400">

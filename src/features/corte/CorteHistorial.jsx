@@ -218,7 +218,7 @@ export default function CorteHistorial({ usuario }) {
                 <div key={e.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-3">
                   <div className="flex items-start justify-between gap-4 flex-wrap">
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-[#1447e6] capitalize">{fmt(e.fecha_corte)}</p>
+                      <p className="text-sm font-bold text-[#1447e6] first-letter:uppercase">{fmt(e.fecha_corte)}</p>
                       <div className="flex items-center gap-2 flex-wrap mt-1.5">
                         <span className={`inline-flex items-center text-[11px] font-semibold px-2.5 py-1 rounded-full border ${e.cerrado ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-amber-50 text-amber-700 border-amber-200"}`}>
                           {e.cerrado ? "Cerrado" : "En proceso"}

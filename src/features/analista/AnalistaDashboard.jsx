@@ -178,7 +178,7 @@ export default function AnalistaDashboard({ usuario }) {
       {/* ── Fila 1: Header (10%) ───────────────────────────── */}
       <div className="flex items-center justify-between gap-4 overflow-hidden mb-[10px]">
         <div>
-          <p className="text-xs text-gray-400 capitalize">{HOY_LABEL}</p>
+          <p className="text-xs text-gray-400 first-letter:uppercase">{HOY_LABEL}</p>
           <h1 className="text-xl font-bold text-[#13193a]">
             {saludo}, <span className="font-light">{usuario?.nombre ?? "Analista"}</span>
           </h1>
