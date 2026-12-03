@@ -208,7 +208,7 @@ export default function SupervisorAjustadores() {
 
         {/* Detalle del ajustador seleccionado */}
         {seleccionado && (
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col" style={{ maxHeight:"75vh" }}>
+          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col self-start">
             <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
               <div>
                 <p className="text-sm font-bold text-[#13193a]">{seleccionado.nombre}</p>
@@ -219,7 +219,7 @@ export default function SupervisorAjustadores() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 space-y-5">
+            <div className="flex-1 p-5 space-y-5">
               {/* Estadísticas */}
               <div className="grid grid-cols-3 gap-3">
                 {[

@@ -150,8 +150,8 @@ function ModalContacto({ poliza, usuario, onClose, onGuardado }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4">
-      <div className="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-xl max-h-[92vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-start overflow-y-auto justify-center bg-black/40 p-0 sm:p-4">
+      <div className="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-xl mt-auto sm:my-auto">
         <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-3 border-b border-gray-100">
           <div className="min-w-0">
             <p className="text-sm font-bold text-[#13193a] truncate">{nombreCliente(poliza)}</p>

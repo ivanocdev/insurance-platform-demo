@@ -56,11 +56,10 @@ function ModalDetalle({ s, onClose }) {
   const { pagado, pendiente, total } = totalesGrupo(s.costos);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto p-4"
       style={{ backdropFilter:"blur(8px)", backgroundColor:"rgba(10,15,40,0.55)" }}
       onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl flex flex-col"
-        style={{ maxHeight:"85vh" }}
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl flex flex-col my-auto"
         onClick={e => e.stopPropagation()}>
 
         {/* Header */}
@@ -77,7 +76,7 @@ function ModalDetalle({ s, onClose }) {
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+        <div className="flex-1 p-6 space-y-4">
           {/* Totales */}
           <div className="grid grid-cols-3 gap-3">
             <div className="bg-white border border-gray-200 rounded-xl p-3 text-center">
