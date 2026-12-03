@@ -1479,6 +1479,8 @@ export default function FormCotizacion({
                   <button
                     type="button"
                     onClick={() => setModalVend(true)}
+                    title="Registrar vendedor"
+                    aria-label="Registrar vendedor"
                     className="shrink-0 w-10 h-10 rounded-xl bg-[#13193a] hover:bg-[#1e2a50] text-white flex items-center justify-center transition-all"
                   >
                     <Plus className="w-4 h-4" />
@@ -1532,6 +1534,8 @@ export default function FormCotizacion({
                   <button
                     type="button"
                     onClick={() => setModalAseg(true)}
+                    title="Registrar asegurado"
+                    aria-label="Registrar asegurado"
                     className="shrink-0 w-10 h-10 rounded-xl bg-[#13193a] hover:bg-[#1e2a50] text-white flex items-center justify-center transition-all"
                   >
                     <Plus className="w-4 h-4" />
@@ -1577,6 +1581,8 @@ export default function FormCotizacion({
                   <button
                     type="button"
                     onClick={() => setModalConc(true)}
+                    title="Registrar concesionario"
+                    aria-label="Registrar concesionario"
                     disabled={!form.clienteId}
                     className="shrink-0 w-10 h-10 rounded-xl bg-[#13193a] hover:bg-[#1e2a50] text-white flex items-center justify-center transition-all disabled:opacity-40"
                   >

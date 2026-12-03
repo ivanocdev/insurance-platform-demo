@@ -1577,6 +1577,8 @@ export default function PoliciasDia({ usuario }) {
                     <button
                       type="button"
                       onClick={() => setModalVendedorAbierto(true)}
+                      title="Registrar vendedor"
+                      aria-label="Registrar vendedor"
                       className="shrink-0 w-10 h-10 rounded-xl bg-[#1447e6] hover:bg-[#0f36b3] text-white flex items-center justify-center transition-all"
                     >
                       <Plus className="w-4 h-4" />
