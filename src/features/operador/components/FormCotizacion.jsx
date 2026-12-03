@@ -2242,6 +2242,7 @@ export default function FormCotizacion({
           onClose={() => setModalVend(false)}
           onGuardar={onGuardarVendedor}
           usuarioId={usuario?.id}
+          oficina={oficinaIdUsuario}
         />
       )}
     </div>

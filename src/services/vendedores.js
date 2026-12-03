@@ -19,6 +19,14 @@ export async function fetchVendedores(oficina) {
   return data;
 }
 
+// La oficina del vendedor es el id de la oficina del usuario que lo registra
+// (null si lo registra alguien sin oficina, p. ej. Administración).
+function normalizarOficina(oficina) {
+  if (oficina == null) return null;
+  if (typeof oficina === "string") return oficina.trim() || null;
+  return oficina;
+}
+
 export async function crearVendedor(form, creadoPor) {
   const codigo = await nextCodigo();
   const { data, error } = await supabase
@@ -29,7 +37,7 @@ export async function crearVendedor(form, creadoPor) {
       telefono:   form.telefono?.trim() || null,
       email:      form.email?.trim() || null,
       codigo,
-      oficina:    form.oficina?.trim() || null,
+      oficina:    normalizarOficina(form.oficina),
       creado_por: creadoPor,
     })
     .select()

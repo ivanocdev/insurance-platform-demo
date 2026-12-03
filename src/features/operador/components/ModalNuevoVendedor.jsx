@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { crearVendedor } from "../../../services/vendedores";
-import { OFICINA } from "../constants/cobertura";
 
 function Campo({ label, value, onChange, placeholder, type = "text", req }) {
   return (
@@ -28,7 +27,7 @@ const EMPTY = {
   email: "",
 };
 
-export default function ModalNuevoVendedor({ onClose, onGuardar, usuarioId, oficina = OFICINA.codigo }) {
+export default function ModalNuevoVendedor({ onClose, onGuardar, usuarioId, oficina = null }) {
   const [form, setForm] = useState(EMPTY);
   const [saving, setSaving] = useState(false);
   const setF = (k, v) => setForm((f) => ({ ...f, [k]: v }));
@@ -110,20 +109,22 @@ export default function ModalNuevoVendedor({ onClose, onGuardar, usuarioId, ofic
               req
             />
           </div>
-          <Campo
-            label="Segundo apellido"
-            value={form.apellido2}
-            onChange={(v) => setF("apellido2", v)}
-            placeholder="Segundo apellido"
-          />
-          <Campo
-            label="Teléfono"
-            type="tel"
-            value={form.telefono}
-            onChange={(v) => setF("telefono", v)}
-            placeholder="55 0000 0000"
-            req
-          />
+          <div className="grid grid-cols-2 gap-4">
+            <Campo
+              label="Segundo apellido"
+              value={form.apellido2}
+              onChange={(v) => setF("apellido2", v)}
+              placeholder="Segundo apellido"
+            />
+            <Campo
+              label="Teléfono"
+              type="tel"
+              value={form.telefono}
+              onChange={(v) => setF("telefono", v)}
+              placeholder="55 0000 0000"
+              req
+            />
+          </div>
           <Campo
             label="Correo electrónico"
             type="email"

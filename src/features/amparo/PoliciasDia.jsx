@@ -2057,7 +2057,7 @@ export default function PoliciasDia({ usuario }) {
             onClose={() => setModalVendedorAbierto(false)}
             onGuardar={onGuardarVendedor}
             usuarioId={usuario?.id}
-            oficina={oficina}
+            oficina={usuario?.oficina_id ?? null}
           />
         )}
 

@@ -1,11 +1,11 @@
 import { useState, useEffect, useMemo } from "react";
 import { fetchVendedores, crearVendedor, actualizarVendedor, toggleActivo as toggleActivoService } from "../../services/vendedores";
 import ModalVendedor from "./components/ModalVendedor";
-import { OFICINA } from "./constants/cobertura";
+import { fetchOficinas } from "../../services/oficinasCorte";
 import { usePagination } from "../../hooks/usePagination";
 import Paginator from "../../components/Paginator";
 
-const EMPTY_FORM = { nombre: "", apellido1: "", apellido2: "", telefono: "", email: "" };
+const EMPTY_FORM = { nombre: "", apellido1: "", apellido2: "", telefono: "", email: "", oficina: "" };
 
 export function Vendedores({ usuario }) {
   const [vendedores, setVendedores] = useState([]);
@@ -16,13 +16,27 @@ export function Vendedores({ usuario }) {
   const [form,       setForm]       = useState(EMPTY_FORM);
   const [editId,     setEditId]     = useState(null);
   const [saving,     setSaving]     = useState(false);
+  const [oficinas,   setOficinas]   = useState([]);
+
+  // El operador ve y registra los vendedores de su oficina; quien no tiene
+  // oficina asignada (Administración) ve todas y elige la oficina al registrar.
+  const oficinaUsuario = usuario?.oficina_id ?? null;
+  const todasLasOficinas = oficinaUsuario == null;
+  const columnas = todasLasOficinas ? 6 : 5;
+  const nombresOficina = useMemo(() => new Map(oficinas.map(o => [String(o.id), o.nombre])), [oficinas]);
+  const nombreOficina = (id) => nombresOficina.get(String(id)) ?? "—";
 
   const setF = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
   const cargar = async () => {
     try {
       setLoading(true);
-      setVendedores(await fetchVendedores(OFICINA.codigo));
+      const [lista, ofis] = await Promise.all([
+        fetchVendedores(oficinaUsuario ?? undefined),
+        fetchOficinas(),
+      ]);
+      setVendedores(lista);
+      setOficinas(ofis);
       setError(null);
     } catch (e) {
       setError("Error cargando vendedores: " + e.message);
@@ -38,28 +52,31 @@ export function Vendedores({ usuario }) {
     return vendedores.filter(v =>
       (v.nombre + " " + (v.apellido || "")).toLowerCase().includes(q) ||
       (v.codigo || "").toLowerCase().includes(q) ||
-      (v.email || "").toLowerCase().includes(q)
+      (v.email || "").toLowerCase().includes(q) ||
+      (todasLasOficinas && (nombresOficina.get(String(v.oficina)) || "").toLowerCase().includes(q))
     );
-  }, [vendedores, busqueda]);
+  }, [vendedores, busqueda, todasLasOficinas, nombresOficina]);
 
   const { paginated: vendedoresPag, page: pageV, setPage: setPageV, totalPages: totalPagesV, total: totalV } = usePagination(filtrados);
 
   const abrirNuevo  = () => { setForm(EMPTY_FORM); setEditId(null); setModal("nuevo"); };
   const abrirEditar = v => {
     const [ap1 = "", ...apRest] = (v.apellido || "").split(" ");
-    setForm({ nombre: v.nombre || "", apellido1: ap1, apellido2: apRest.join(" "), telefono: v.telefono || "", email: v.email || "" });
+    setForm({ nombre: v.nombre || "", apellido1: ap1, apellido2: apRest.join(" "), telefono: v.telefono || "", email: v.email || "", oficina: v.oficina ?? "" });
     setEditId(v.id);
     setModal("editar");
   };
 
   const guardar = async () => {
     if (!form.nombre || !form.apellido1 || !form.telefono) return;
+    if (!editId && todasLasOficinas && !form.oficina) return;
     setSaving(true);
     try {
       if (editId) {
         await actualizarVendedor(editId, form);
       } else {
-        await crearVendedor({ ...form, oficina: OFICINA.codigo }, usuario?.id);
+        const oficina = todasLasOficinas ? Number(form.oficina) : oficinaUsuario;
+        await crearVendedor({ ...form, oficina }, usuario?.id);
       }
       await cargar();
       setModal(null);
@@ -85,7 +102,9 @@ export function Vendedores({ usuario }) {
         <div>
           <h1 className="text-2xl font-bold text-[#13193a]">Vendedores</h1>
           <p className="text-gray-400 text-sm mt-0.5">
-            {loading ? "Cargando..." : `${filtrados.length} vendedores en esta oficina`}
+            {loading
+              ? "Cargando..."
+              : `${filtrados.length} ${filtrados.length === 1 ? "vendedor" : "vendedores"} ${todasLasOficinas ? "en todas las oficinas" : "en esta oficina"}`}
           </p>
         </div>
         <button onClick={abrirNuevo}
@@ -107,7 +126,7 @@ export function Vendedores({ usuario }) {
             <svg className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
             </svg>
-            <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder="Buscar por nombre o código..."
+            <input value={busqueda} onChange={e => setBusqueda(e.target.value)} placeholder={todasLasOficinas ? "Buscar por nombre, código u oficina..." : "Buscar por nombre o código..."}
               className="w-full pl-10 pr-4 py-2 rounded-xl border border-gray-200 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#13193a]/15 focus:border-[#13193a] bg-white"/>
           </div>
         </div>
@@ -116,19 +135,22 @@ export function Vendedores({ usuario }) {
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50/80 border-b border-gray-100">
-                {["Nombre","Teléfono","Email","Estatus",""].map(h => (
+                {["Nombre", ...(todasLasOficinas ? ["Oficina"] : []), "Teléfono","Email","Estatus",""].map(h => (
                   <th key={h} className="text-left text-[11px] font-semibold text-gray-400 uppercase tracking-wide px-5 py-3">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-50">
               {loading ? (
-                <tr><td colSpan={5} className="text-center py-12 text-sm text-gray-400">Cargando vendedores...</td></tr>
+                <tr><td colSpan={columnas} className="text-center py-12 text-sm text-gray-400">Cargando vendedores...</td></tr>
               ) : filtrados.length === 0 ? (
-                <tr><td colSpan={5} className="text-center py-12 text-sm text-gray-400">No se encontraron vendedores.</td></tr>
+                <tr><td colSpan={columnas} className="text-center py-12 text-sm text-gray-400">No se encontraron vendedores.</td></tr>
               ) : vendedoresPag.map(v => (
                 <tr key={v.id} className="hover:bg-gray-50/60 transition-colors">
                   <td className="px-5 py-2 text-sm font-semibold text-[#13193a]">{v.nombre} {v.apellido || ""}</td>
+                  {todasLasOficinas && (
+                    <td className="px-5 py-2 text-xs text-gray-600 whitespace-nowrap">{nombreOficina(v.oficina)}</td>
+                  )}
                   <td className="px-5 py-2 text-xs text-gray-600">{v.telefono || "—"}</td>
                   <td className="px-5 py-2 text-xs text-gray-500">{v.email || "—"}</td>
                   <td className="px-5 py-2">
@@ -165,6 +187,7 @@ export function Vendedores({ usuario }) {
           onClose={() => setModal(null)}
           onGuardar={guardar}
           saving={saving}
+          oficinas={todasLasOficinas && modal === "nuevo" ? oficinas : null}
         />
       )}
     </div>
