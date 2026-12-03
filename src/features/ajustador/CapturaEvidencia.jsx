@@ -4,6 +4,7 @@
 //   Cada foto se comprime y sube a Supabase Storage en tiempo real
 // ============================================================
 import { useState, useEffect, useRef, useCallback } from "react";
+import { Camera, Car, FileText, ScanSearch, Hash } from "lucide-react";
 import { Campo, CampoSistema, Sep, AfectadoTag, combinarDireccion, sumaMontosDanos, formatMonto, soloCambios } from "./shared";
 import { subirEvidencia, eliminarEvidencia } from "../../services/evidencias";
 import { guardarPartesInvolucradas, fetchPartesInvolucradas } from "../../services/siniestros";
@@ -19,7 +20,7 @@ import CamaraGuiada from "./CamaraGuiada";
 // vez de mandar directo a la app de cámara nativa del celular, que no
 // permite dibujar ninguna guía encima. Se deja "o elegir de galería"
 // como respaldo por si la cámara en vivo falla (permiso negado, etc.).
-function BtnEvidencia({ label, icon, items, onAdd, onRemove, guiaCamara }) {
+function BtnEvidencia({ label, icon: Icon, items, onAdd, onRemove, guiaCamara }) {
   const ref = useRef();
   const [camaraAbierta, setCamaraAbierta] = useState(false);
 
@@ -58,7 +59,7 @@ function BtnEvidencia({ label, icon, items, onAdd, onRemove, guiaCamara }) {
         className="w-full py-8 border-2 border-dashed border-gray-200 rounded-2xl flex flex-col items-center gap-1.5 hover:border-[#13193a]/25 hover:bg-gray-50 transition-all active:scale-[0.98]"
       >
         <div className="w-8 h-8 rounded-xl bg-gray-100 flex items-center justify-center">
-          {icon ? <span className="text-lg">{icon}</span> : (
+          {Icon ? <Icon className="w-4 h-4 text-gray-500" aria-hidden="true" /> : (
             <svg className="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -218,15 +219,15 @@ function PanelNA({ siniestro, datos, onDatos }) {
 
         <Sep label="Evidencia fotográfica" />
         <div className="grid grid-cols-2 gap-3">
-          <BtnEvidencia label="Siniestro" icon="📸"
+          <BtnEvidencia label="Siniestro" icon={Camera}
             items={sin.items} onAdd={sin.agregar} onRemove={sin.eliminar} />
-          <BtnEvidencia label="Vehículo" icon="🚗"
+          <BtnEvidencia label="Vehículo" icon={Car}
             items={veh.items} onAdd={veh.agregar} onRemove={veh.eliminar} />
-          <BtnEvidencia label="Documentación" icon="📄"
+          <BtnEvidencia label="Documentación" icon={FileText}
             items={doc.items} onAdd={doc.agregar} onRemove={doc.eliminar} />
-          <BtnEvidencia label="Daños" icon="🔍"
+          <BtnEvidencia label="Daños" icon={ScanSearch}
             items={dan.items} onAdd={dan.agregar} onRemove={dan.eliminar} />
-          <BtnEvidencia label="Núm. de serie" icon="🔢"
+          <BtnEvidencia label="Núm. de serie" icon={Hash}
             items={serie.items} onAdd={serie.agregar} onRemove={serie.eliminar}
             guiaCamara={{ titulo: "Número de serie (VIN)", instructivo: "Encuadra los 17 caracteres del número de serie dentro del recuadro" }} />
         </div>
@@ -479,15 +480,15 @@ function PanelAfectado({ idx, afId, siniestro, datos, onDatos }) {
 
         <Sep label="Evidencia y documentos" />
         <div className="grid grid-cols-2 gap-3">
-          <BtnEvidencia label="Siniestro" icon="📸"
+          <BtnEvidencia label="Siniestro" icon={Camera}
             items={sin.items} onAdd={sin.agregar} onRemove={sin.eliminar} />
-          <BtnEvidencia label="Vehículo" icon="🚗"
+          <BtnEvidencia label="Vehículo" icon={Car}
             items={veh.items} onAdd={veh.agregar} onRemove={veh.eliminar} />
-          <BtnEvidencia label="Documentación" icon="📄"
+          <BtnEvidencia label="Documentación" icon={FileText}
             items={doc.items} onAdd={doc.agregar} onRemove={doc.eliminar} />
-          <BtnEvidencia label="Daños" icon="🔍"
+          <BtnEvidencia label="Daños" icon={ScanSearch}
             items={dan.items} onAdd={dan.agregar} onRemove={dan.eliminar} />
-          <BtnEvidencia label="Núm. de serie" icon="🔢"
+          <BtnEvidencia label="Núm. de serie" icon={Hash}
             items={serie.items} onAdd={serie.agregar} onRemove={serie.eliminar}
             guiaCamara={{ titulo: "Número de serie (VIN)", instructivo: "Encuadra los 17 caracteres del número de serie dentro del recuadro" }} />
         </div>

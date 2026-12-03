@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Camera, Car, FileText, ScanSearch, FolderOpen } from "lucide-react";
 import { STATUS_CLS } from "../constants/estilos";
 import PanelAsignar from "./PanelAsignar";
 import { supabase } from "../../../supabaseClient";
@@ -75,9 +76,9 @@ function BadgeUbicacion({ arriboLat, arriboLng, geoSin, cargando }) {
 // licencia/identificación/INE/tarjeta de circulación (incluye los nombres
 // legados _frente/_reverso de antes de que se unificaran en una sola caja).
 const DOC_GRUPOS = [
-  { key: "siniestro",     tipos: ["siniestro", "fotos_siniestro"], icon: "📷", label: "Siniestro" },
+  { key: "siniestro",     tipos: ["siniestro", "fotos_siniestro"], icon: Camera, label: "Siniestro" },
   {
-    key: "vehiculo", icon: "🚗", label: "Vehículo",
+    key: "vehiculo", icon: Car, label: "Vehículo",
     tipos: [
       "vehiculo", "numero_serie",
       "vertice_frontal_izq", "vertice_frontal_der",
@@ -85,14 +86,14 @@ const DOC_GRUPOS = [
     ],
   },
   {
-    key: "documentacion", icon: "📄", label: "Documentación",
+    key: "documentacion", icon: FileText, label: "Documentación",
     tipos: [
       "documentacion", "documentos", "documentacion_general", "licencias",
       "identificacion_oficial", "ine",
       "tarjeta_circulacion", "tarjeta_circulacion_frente", "tarjeta_circulacion_reverso",
     ],
   },
-  { key: "danos", tipos: ["danos"], icon: "🔍", label: "Daños" },
+  { key: "danos", tipos: ["danos"], icon: ScanSearch, label: "Daños" },
 ];
 
 // "Otros" es una red de seguridad (sin placeholder si está vacío): cualquier
@@ -105,7 +106,7 @@ const DOC_GRUPOS = [
 // duplicarla.
 const TIPOS_CORE = new Set(DOC_GRUPOS.flatMap((g) => g.tipos));
 const GRUPOS_EXTRA = [
-  { key: "otros", tipos: null, icon: "🗂️", label: "Otros" }, // null = catch-all
+  { key: "otros", tipos: null, icon: FolderOpen, label: "Otros" }, // null = catch-all
 ];
 
 function etiquetaParticipante(id) {
@@ -249,7 +250,7 @@ function SeccionParticipante({ id, evidencias: evidenciasTodas, onVerCarrusel })
                     )}
                   </div>
                 ) : (
-                  <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-base">{g.icon}</div>
+                  <div className="w-8 h-8 rounded-lg bg-gray-50 flex items-center justify-center text-gray-500"><g.icon className="w-4 h-4" aria-hidden="true" /></div>
                 )}
                 <p className="text-[10px] text-gray-400 text-center leading-tight font-medium">{g.label}</p>
                 {tiene && (
