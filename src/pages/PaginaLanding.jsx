@@ -445,10 +445,10 @@ export default function PaginaLanding() {
                   { Icon: Phone, text: "777 123 4567" },
                   { Icon: Mail, text: "ventas1@amparo.demo" },
                   { Icon: MapPin, text: "Cuernavaca, Morelos" },
-                ].map(({ Icon, text }) => (
-                  <div key={text} className="flex items-center gap-2.5">
-                    <Icon className="w-4 h-4 text-white/50 shrink-0" aria-hidden="true" />
-                    <p className="text-xs text-white/60">{text}</p>
+                ].map((c) => (
+                  <div key={c.text} className="flex items-center gap-2.5">
+                    <c.Icon className="w-4 h-4 text-white/50 shrink-0" aria-hidden="true" />
+                    <p className="text-xs text-white/60">{c.text}</p>
                   </div>
                 ))}
               </div>
