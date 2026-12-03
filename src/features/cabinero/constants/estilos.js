@@ -7,16 +7,13 @@ export const INP_DISABLED =
 export const LBL =
   "block text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1.5";
 
+// Estatus de siniestro: mismos colores que la vista del supervisor.
 export const STATUS_CLS = {
+  Reportado:  "bg-red-50     text-red-600     border border-red-200",
+  Asignado:   "bg-blue-50    text-blue-700    border border-blue-200",
+  "En proceso": "bg-indigo-50 text-indigo-700 border border-indigo-200",
+  Cerrado:    "bg-emerald-50 text-emerald-700 border border-emerald-200",
   Completado: "bg-emerald-50 text-emerald-700 border border-emerald-200",
   Pendiente:  "bg-amber-50   text-amber-700   border border-amber-200",
   Cancelado:  "bg-red-50     text-red-600     border border-red-200",
-  Activo:     "bg-blue-50    text-blue-700    border border-blue-200",
-  Asignado:   "bg-purple-50  text-purple-700  border border-purple-200",
-};
-
-export const STATUS_COLOR = {
-  "En proceso": "bg-blue-50 text-blue-700",
-  "Sin asignar": "bg-red-50 text-red-600",
-  Cerrado: "bg-emerald-50 text-emerald-700",
 };
