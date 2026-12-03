@@ -79,13 +79,15 @@ function TarjetaAseguradora({ a, onClick }) {
   return (
     <button
       onClick={onClick}
-      className="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/25 rounded-2xl p-5 flex flex-col items-center gap-5 transition-all duration-200 hover:shadow-2xl hover:shadow-black/40 hover:-translate-y-1 w-52"
+      className="group bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/25 rounded-2xl p-4 sm:p-5 flex flex-col items-center gap-4 sm:gap-5 transition-all duration-200 hover:shadow-2xl hover:shadow-black/40 hover:-translate-y-1 w-[calc(50%-0.5rem)] sm:w-52"
     >
-      <div className="w-28 h-20 flex items-center justify-center">
+      {/* Fondo blanco para todos: los logos oscuros (Atlas, Afirme) no se
+          leían sobre el azul y Quálitas ya traía su propio recuadro blanco */}
+      <div className="w-full max-w-[9rem] h-20 rounded-xl bg-white flex items-center justify-center p-3">
         <img
           src={a.logo}
           alt={a.nombre}
-          className="max-w-full max-h-full object-contain filter brightness-90 group-hover:brightness-110 transition-all"
+          className="max-w-full max-h-full object-contain"
         />
       </div>
       <span className="text-xs font-semibold text-white/50 group-hover:text-white/80 transition-colors uppercase tracking-wide">
@@ -126,13 +128,14 @@ export default function PaginaInicio() {
       </div>
 
       {/* Cards — 5 arriba, 4 abajo */}
-      <div className="flex flex-col items-center gap-6 w-full max-w-6xl">
-        <div className="flex flex-wrap justify-center gap-6">
+      {/* En móvil y tablet las dos filas se funden en una sola cuadrícula */}
+      <div className="flex flex-col max-lg:flex-row max-lg:flex-wrap max-lg:justify-center items-center gap-4 sm:gap-6 w-full max-w-6xl">
+        <div className="max-lg:contents flex flex-wrap justify-center gap-4 sm:gap-6 w-full">
           {filaArriba.map((a) => (
             <TarjetaAseguradora key={a.id} a={a} onClick={handleClickDe(a)} />
           ))}
         </div>
-        <div className="flex flex-wrap justify-center gap-6">
+        <div className="max-lg:contents flex flex-wrap justify-center gap-4 sm:gap-6 w-full">
           {filaAbajo.map((a) => (
             <TarjetaAseguradora key={a.id} a={a} onClick={handleClickDe(a)} />
           ))}
