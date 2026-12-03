@@ -435,8 +435,9 @@ const comision_solicitudes = polizas_amparo.slice(1, 4).map((p, i) => ({
 const TIPOS = ["Colisión", "Colisión", "Cristales", "Robo parcial", "Volcadura", "Atropello"];
 // Estatus de la fila: confirmar el arribo pasa el siniestro directo a
 // "En proceso" (ver services/evidencias.js); "Arribo" solo existe como paso
-// de la línea de tiempo en siniestros_historial.
-const ESTATUS = ["Reportado", "Asignado", "En proceso", "En proceso", "Cerrado", "Cerrado", "Cerrado"];
+// de la línea de tiempo en siniestros_historial. Cada ajustador queda con 3
+// casos abiertos (el máximo es 4) para que en la demo se pueda asignar.
+const ESTATUS = ["Reportado", "Asignado", "En proceso", "Cerrado", "Cerrado", "Cerrado", "Cerrado"];
 const FLUJO_SINIESTRO = ["Reportado", "Asignado", "Arribo", "En proceso", "Cerrado"];
 const ubicaciones = [
   ["Av. Morelos y Calle Galeana", "Centro", 18.9218, -99.2341],
@@ -503,6 +504,16 @@ for (let i = 0; i < 18; i++) {
   }
   siniestros.push(s);
 
+  // Horas del historial alineadas con el reporte y el arribo de la fila.
+  const reporteMs = Date.parse(s.created_at);
+  const arriboMs = s.arribo_fecha ? Date.parse(s.arribo_fecha) : null;
+  const horaPaso = {
+    Reportado: reporteMs,
+    Asignado: reporteMs + 8 * 60000,
+    Arribo: arriboMs,
+    "En proceso": arriboMs != null ? arriboMs + 1000 : null,
+    Cerrado: arriboMs != null ? arriboMs + (3 + (i % 3)) * 3600000 : null,
+  };
   const pasos = FLUJO_SINIESTRO.slice(0, FLUJO_SINIESTRO.indexOf(estatus) + 1);
   pasos.forEach((paso, k) => {
     siniestros_historial.push({
@@ -511,7 +522,7 @@ for (let i = 0; i < 18; i++) {
       estatus_ant: k === 0 ? null : pasos[k - 1],
       estatus_nuevo: paso,
       notas: null,
-      cambiado_at: isoDateTime(-daysAgo, 9 + k),
+      cambiado_at: new Date(horaPaso[paso] ?? reporteMs).toISOString(),
     });
   });
 
