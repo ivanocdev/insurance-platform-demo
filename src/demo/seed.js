@@ -25,6 +25,10 @@ const rand = mulberry32(13193);
 const pick = (list) => list[Math.floor(rand() * list.length)];
 const between = (min, max) => Math.floor(min + rand() * (max - min + 1));
 
+// Correos sin acentos ni espacios (Héctor → hector).
+const paraCorreo = (texto) =>
+  texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, "");
+
 const DAY = 86400000;
 const today = new Date();
 today.setHours(12, 0, 0, 0);
@@ -119,7 +123,7 @@ const vendedores = [
   nombre,
   apellido,
   codigo: `V${String(i + 1).padStart(3, "0")}`,
-  email: `${nombre.toLowerCase()}.${apellido.toLowerCase()}@amparo.demo`,
+  email: `${paraCorreo(nombre)}.${paraCorreo(apellido)}@amparo.demo`,
   telefono: `777 ${between(100, 999)} ${between(1000, 9999)}`,
   oficina: oficina,
   activo: true,
@@ -200,7 +204,7 @@ const clientes = Array.from({ length: 48 }, (_, i) => {
     rfc: `${iniciales}${nacimiento}${pick(["A1", "B2", "C3", "H4"])}${between(0, 9)}`,
     curp: `${iniciales}${nacimiento}H${pick(["MS", "DF", "MC"])}XXX0${between(0, 9)}`,
     telefono: `777 ${between(100, 999)} ${between(1000, 9999)}`,
-    email: i % 3 === 0 ? `${nombre.toLowerCase()}.${i}@correo.demo` : null,
+    email: i % 3 === 0 ? `${paraCorreo(nombre)}.${i}@correo.demo` : null,
     calle: `Calle ${pick(["Hidalgo", "Morelos", "Juárez", "Allende", "Reforma", "Zaragoza"])}`,
     numero_ext: String(between(1, 400)),
     numero_int: null,
