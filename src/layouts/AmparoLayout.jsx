@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { getState, subscribe, logout } from "../auth.js";
 import iconoAura from "../assets/icono_aura.svg";
+import { Menu, X } from "lucide-react";
 
 // ── Nav items por rol ──────────────────────────────────────────
 const NAV = {
@@ -228,6 +229,8 @@ const ROL_LABEL = {
 
 export default function AmparoLayout() {
   const [auth, setAuth] = useState(getState());
+  // En móvil el sidebar es un panel que se abre desde la barra superior
+  const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -251,11 +254,47 @@ export default function AmparoLayout() {
       .toUpperCase() || "?";
 
   return (
-    <div className="flex h-screen bg-gray-50 overflow-hidden">
-      {/* ── Sidebar ── */}
-      <aside className="w-52 bg-[#1447e6] flex flex-col shrink-0">
+    <div className="flex flex-col md:flex-row h-screen bg-gray-50 overflow-hidden">
+      {/* ── Barra superior (móvil) ── */}
+      <header className="md:hidden flex items-center justify-between h-14 px-4 bg-[#1447e6] shrink-0">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+            <img src={iconoAura} alt="" className="w-4 h-4 object-contain" />
+          </div>
+          <p className="text-white font-bold text-sm leading-none tracking-tight">
+            AURA
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setMenuOpen(true)}
+          aria-label="Abrir menú"
+          aria-expanded={menuOpen}
+          className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center text-white active:bg-white/20"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
+      </header>
+
+      {menuOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-40 bg-black/50"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* ── Sidebar (fijo en escritorio, panel en móvil) ── */}
+      <aside
+        className={[
+          "bg-[#1447e6] flex flex-col shrink-0",
+          "fixed inset-y-0 left-0 z-50 w-64 shadow-2xl transition-transform duration-300",
+          "md:static md:w-52 md:shadow-none md:translate-x-0",
+          menuOpen ? "translate-x-0" : "-translate-x-full",
+        ].join(" ")}
+      >
         {/* Logo */}
-        <div className="flex items-center gap-2.5 px-4 py-5 border-b border-white/10">
+        <div className="relative flex items-center gap-2.5 px-4 py-5 border-b border-white/10">
           <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
             <img
               src={iconoAura}
@@ -271,6 +310,14 @@ export default function AmparoLayout() {
               Sistema de gestión
             </p>
           </div>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Cerrar menú"
+            className="md:hidden absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
         {/* Nav */}
@@ -292,6 +339,7 @@ export default function AmparoLayout() {
                 key={item.label}
                 to={item.path}
                 end
+                onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
                   [
                     "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all",
@@ -375,7 +423,7 @@ export default function AmparoLayout() {
       </aside>
 
       {/* ── Contenido ── */}
-      <main className="flex-1 overflow-auto">
+      <main className="flex-1 min-h-0 overflow-auto">
         <Outlet />
       </main>
     </div>
