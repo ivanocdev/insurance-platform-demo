@@ -27,8 +27,10 @@ const reqMark = <span className="text-red-400 ml-0.5">*</span>;
  *   values   = { cp, estado, municipio, colonia, calle, numeroExt, numeroInt }
  *   onChange(key, value)
  *   req      → boolean: muestra * en los labels obligatorios
+ *   columnas → 2 (por defecto) o 4 en pantallas grandes (C.P., estado,
+ *              municipio y colonia en una fila; calle y números en otra)
  */
-export default function DireccionFields({ values, onChange, req: required }) {
+export default function DireccionFields({ values, onChange, req: required, columnas = 2 }) {
   const [municipiosCat, setMunicipiosCat] = useState([]); // del catálogo estático
   const [coloniasAPI, setColoniasAPI] = useState([]); // de la API (cuando hay CP)
   const [buscando, setBuscando] = useState(false);
@@ -141,7 +143,7 @@ export default function DireccionFields({ values, onChange, req: required }) {
   const usarSelectColonia = coloniasAPI.length > 0;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${columnas === 4 ? "lg:grid-cols-4" : ""}`}>
       {/* C.P. */}
       <div>
         <label className={lbl}>
@@ -213,7 +215,7 @@ export default function DireccionFields({ values, onChange, req: required }) {
             onChange={(e) => onChange("municipio", e.target.value)}
             disabled={!values.estado}
             placeholder={
-              values.estado ? "Municipio" : "Elige estado o ingresa C.P."
+              values.estado ? "Municipio" : "Primero estado o C.P."
             }
             className={inp + (!values.estado ? dis : "")}
           />
@@ -272,7 +274,7 @@ export default function DireccionFields({ values, onChange, req: required }) {
 
       {/* No. Exterior */}
       <div>
-        <label className={lbl}>No. Exteior{required && reqMark}</label>
+        <label className={lbl}>No. Exterior{required && reqMark}</label>
         <input
           value={values.numeroExt ?? ""}
           onChange={(e) => onChange("numeroExt", e.target.value)}
