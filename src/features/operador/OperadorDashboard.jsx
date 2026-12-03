@@ -5,12 +5,22 @@ import ProduccionPorOficina from "../dashboard/ProduccionPorOficina";
 import Meter from "../dashboard/Meter";
 import { idsRenovadas } from "../../services/renovaciones";
 import { AlertTriangle, CheckCircle2, Clock, ClipboardList, FileText, Loader2, Plus, RefreshCw, UserPlus } from "lucide-react";
+import { useFilasQueCaben, PANTALLA_ALTA } from "../../hooks/useFilasQueCaben";
 
 // Oficina E. Zapata: única oficina con dos operadoras; cada una ve solo lo que ella registró.
 const OFICINA_EZAPATA_ID = 1;
 
 // México Central no usa horario de verano desde 2022 → offset fijo.
 const TZ_OFFSET = "-06:00";
+
+// Solo la hora si fue hoy; si no, también el día.
+function fmtCuando(str) {
+  if (!str) return "—";
+  const d = new Date(str);
+  const hora = d.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+  if (d.toDateString() === new Date().toDateString()) return hora;
+  return `${d.toLocaleDateString("es-MX", { day: "2-digit", month: "short" })}, ${hora}`;
+}
 
 const HOY = new Date().toLocaleDateString("es-MX", {
   weekday: "long",
@@ -54,6 +64,9 @@ export default function OperadorDashboard({ usuario }) {
   const [kpiVencer,     setKpiVencer]     = useState(0);
   const [kpiClientes,   setKpiClientes]   = useState(0);
   const [ultimas,       setUltimas]       = useState([]);
+  // En pantallas altas el tablero se encaja en la ventana: solo filas completas.
+  const [refUltimas, filasUltimas] = useFilasQueCaben(65, PANTALLA_ALTA);
+  const [refVencen, filasVencen] = useFilasQueCaben(56, PANTALLA_ALTA);
   const [vencen,        setVencen]        = useState([]);
   const [cobranza,      setCobranza]      = useState({ pagado: 0, total: 0 });
   const [sinPagoCount,  setSinPagoCount]  = useState(0);
@@ -228,21 +241,19 @@ export default function OperadorDashboard({ usuario }) {
           {/* Últimas pólizas — REAL */}
           <div className="lg:col-span-4 min-h-0 bg-white rounded-2xl border border-gray-100 overflow-hidden flex flex-col">
             <div className="flex items-center justify-between px-5 py-4 border-b border-gray-50 shrink-0">
-              <p className="text-sm font-bold text-[#13193a]">Pólizas emitidas hoy</p>
+              <p className="text-sm font-bold text-[#13193a]">Últimas pólizas emitidas</p>
               <button onClick={() => navigate("/aura/polizas")} className="text-xs text-blue-500 font-semibold hover:underline">
                 Ver todas
               </button>
             </div>
-            <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-gray-50">
+            <div ref={refUltimas} className="flex-1 min-h-0 overflow-hidden divide-y divide-gray-50">
               {loading ? (
                 <p className="text-center text-sm text-gray-400 py-8">Cargando...</p>
               ) : ultimas.length === 0 ? (
-                <p className="text-center text-sm text-gray-400 py-8">Sin pólizas emitidas hoy</p>
-              ) : ultimas.map((p) => {
+                <p className="text-center text-sm text-gray-400 py-8">Sin pólizas emitidas</p>
+              ) : ultimas.slice(0, filasUltimas).map((p) => {
                 const asegurado = [p.clientes?.nombre, p.clientes?.apellido].filter(Boolean).join(" ");
-                const hora = p.created_at
-                  ? new Date(p.created_at).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })
-                  : "—";
+                const hora = fmtCuando(p.created_at);
                 return (
                   <div key={p.id} className="flex items-center gap-3 px-5 py-3 hover:bg-gray-50/60 transition-colors">
                     <div className="w-8 h-8 rounded-xl bg-[#13193a]/6 flex items-center justify-center shrink-0">
@@ -276,12 +287,12 @@ export default function OperadorDashboard({ usuario }) {
                 Dar seguimiento
               </button>
             </div>
-            <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-amber-50/50">
+            <div ref={refVencen} className="flex-1 min-h-0 overflow-hidden divide-y divide-amber-50/50">
               {loading ? (
                 <p className="text-center text-sm text-gray-400 py-6">Cargando...</p>
               ) : vencen.length === 0 ? (
                 <p className="text-center text-xs text-gray-400 py-6 px-3">Sin vencimientos próximos</p>
-              ) : vencen.map((p) => {
+              ) : vencen.slice(0, filasVencen).map((p) => {
                 const asegurado = [p.clientes?.nombre, p.clientes?.apellido].filter(Boolean).join(" ");
                 const dias = diasHasta(p.fecha_fin);
                 return (

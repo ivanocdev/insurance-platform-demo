@@ -13,6 +13,7 @@ import {
   fmtMoneda,
 } from "../../services/adeudos";
 import { FileText, Clock, CreditCard, UserPlus, Loader2, AlertTriangle, CheckCircle2, KeyRound } from "lucide-react";
+import { useFilasQueCaben, PANTALLA_ALTA } from "../../hooks/useFilasQueCaben";
 
 const HOY = new Date().toLocaleDateString("es-MX", {
   weekday: "long",
@@ -58,10 +59,13 @@ function joinSpanish(items) {
   return `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}`;
 }
 
+// Solo la hora si fue hoy; si no, también el día (la lista abarca el mes).
 function fmtHora(str) {
-  return str
-    ? new Date(str).toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })
-    : "—";
+  if (!str) return "—";
+  const d = new Date(str);
+  const hora = d.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+  if (d.toDateString() === new Date().toDateString()) return hora;
+  return `${d.toLocaleDateString("es-MX", { day: "2-digit", month: "short" })}, ${hora}`;
 }
 
 // Donut multi-segmento — desglose de pólizas del mes por estado.
@@ -106,6 +110,9 @@ export default function AdminDashboard({ usuario }) {
   const [kpiPorCobrar, setKpiPorCobrar] = useState(0);
   const [kpiClientes, setKpiClientes] = useState(0);
   const [ultimas, setUltimas] = useState([]);
+  // En pantallas altas el tablero se encaja en la ventana: solo filas completas.
+  const [refUltimas, filasUltimas] = useFilasQueCaben(54, PANTALLA_ALTA);
+  const [refAtencion, filasAtencion] = useFilasQueCaben(30, PANTALLA_ALTA);
   const [cobranza, setCobranza] = useState({ pagado: 0, total: 0 });
   const [resumenMes, setResumenMes] = useState({ vigente: 0, porVencer: 0, vencida: 0, cancelada: 0, total: 0 });
   const [atencion, setAtencion] = useState({ oficinasSinVentas: [], sinPago: 0, oficinasTopAdeudo: [] });
@@ -434,7 +441,7 @@ export default function AdminDashboard({ usuario }) {
               Ver todas
             </button>
           </div>
-          <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-gray-50">
+          <div ref={refUltimas} className="flex-1 min-h-0 overflow-hidden divide-y divide-gray-50">
             {cargando ? (
               <div className="flex items-center justify-center py-10 gap-2 text-gray-400">
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -443,7 +450,7 @@ export default function AdminDashboard({ usuario }) {
             ) : ultimas.length === 0 ? (
               <p className="text-center text-sm text-gray-400 py-8">Sin pólizas emitidas.</p>
             ) : (
-              ultimas.map((p) => {
+              ultimas.slice(0, filasUltimas).map((p) => {
                 const asegurado = [p.clientes?.nombre, p.clientes?.apellido].filter(Boolean).join(" ");
                 return (
                   <div key={p.id} className="flex items-center gap-3 px-5 py-2.5 hover:bg-gray-50/60 transition-colors">
@@ -604,7 +611,7 @@ export default function AdminDashboard({ usuario }) {
             <AlertTriangle className="w-4 h-4 text-amber-500" />
             <p className="text-sm font-bold text-[#13193a]">Requiere atención</p>
           </div>
-          <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-gray-50">
+          <div ref={refAtencion} className="flex-1 min-h-0 overflow-hidden divide-y divide-gray-50">
             {cargando ? (
               <div className="flex items-center justify-center py-10 gap-2 text-gray-400">
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -616,7 +623,7 @@ export default function AdminDashboard({ usuario }) {
                 <span className="text-sm font-semibold">Todo en orden este mes.</span>
               </div>
             ) : (
-              itemsAtencion.map((it, i) => (
+              itemsAtencion.slice(0, filasAtencion).map((it, i) => (
                 <button
                   key={i}
                   onClick={() => navigate(it.path)}

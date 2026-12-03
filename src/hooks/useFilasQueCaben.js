@@ -6,6 +6,9 @@ import { useEffect, useState } from "react";
 // o una fila cortada a la mitad. En móvil la página crece con su contenido,
 // así que no hay límite (Infinity). Devuelve un ref de callback para que
 // la medición empiece cuando el contenedor se monta (p. ej. tras cargar).
+// Misma condición que la variante pantalla-alta de index.css.
+export const PANTALLA_ALTA = "(min-width: 1024px) and (min-height: 800px)";
+
 export function useFilasQueCaben(altoFila, desde = "(min-width: 768px)") {
   const [el, setEl] = useState(null);
   const [filas, setFilas] = useState(Infinity);
