@@ -7,7 +7,11 @@ export default function ModalVendedor({
   onClose,
   onGuardar,
   saving,
+  oficinas = null,
 }) {
+  const pideOficina = Array.isArray(oficinas);
+  const incompleto =
+    !form.nombre || !form.apellido1 || !form.telefono || (pideOficina && !form.oficina);
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -61,20 +65,22 @@ export default function ModalVendedor({
               req
             />
           </div>
-          <Campo
-            label="Segundo apellido"
-            value={form.apellido2}
-            onChange={(v) => onFieldChange("apellido2", v)}
-            placeholder="Segundo apellido"
-          />
-          <Campo
-            label="Teléfono"
-            type="tel"
-            value={form.telefono}
-            onChange={(v) => onFieldChange("telefono", v)}
-            placeholder="55 0000 0000"
-            req
-          />
+          <div className="grid grid-cols-2 gap-4">
+            <Campo
+              label="Segundo apellido"
+              value={form.apellido2}
+              onChange={(v) => onFieldChange("apellido2", v)}
+              placeholder="Segundo apellido"
+            />
+            <Campo
+              label="Teléfono"
+              type="tel"
+              value={form.telefono}
+              onChange={(v) => onFieldChange("telefono", v)}
+              placeholder="55 0000 0000"
+              req
+            />
+          </div>
           <Campo
             label="Correo electrónico"
             type="email"
@@ -82,6 +88,30 @@ export default function ModalVendedor({
             onChange={(v) => onFieldChange("email", v)}
             placeholder="correo@amparo.demo"
           />
+
+          {pideOficina && (
+            <div>
+              <label
+                htmlFor="vendedor-oficina"
+                className="block text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-1.5"
+              >
+                Oficina<span className="text-red-400 ml-0.5">*</span>
+              </label>
+              <select
+                id="vendedor-oficina"
+                value={form.oficina ?? ""}
+                onChange={(e) => onFieldChange("oficina", e.target.value)}
+                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 bg-white text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#13193a]/15 focus:border-[#13193a] transition-all"
+              >
+                <option value="">Selecciona una oficina</option>
+                {oficinas.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.nombre}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
           <p className="px-0 py-0 my-0 text-xs text-gray-400">
             <span className="text-red-400 font-bold">*</span> Campos obligatorios
@@ -96,7 +126,7 @@ export default function ModalVendedor({
           </button>
           <button
             onClick={onGuardar}
-            disabled={!form.nombre || !form.apellido1 || !form.telefono || saving}
+            disabled={incompleto || saving}
             className="flex-1 py-2.5 rounded-xl bg-[#13193a] hover:bg-[#1e2a50] text-white text-sm font-bold disabled:opacity-40 transition-all"
           >
             {saving
