@@ -13,10 +13,12 @@ import slider3 from "../assets/slider/slider-3.jpg";
 import slider4 from "../assets/slider/slider-4.jpg";
 
 const ASEGURADORAS = [
-  { logo: logoQualitas, nombre: "Quálitas", w: "h-8" },
-  { logo: logoAna, nombre: "ANA Seguros", w: "h-7" },
-  { logo: logoHDI, nombre: "HDI Seguros", w: "h-8" },
-  { logo: logoBanorte, nombre: "Banorte Seguros", w: "h-7" },
+  // Alturas compensadas para que pesen lo mismo a la vista: Quálitas trae
+  // margen blanco propio y Banorte es un bloque sólido.
+  { logo: logoQualitas, nombre: "Quálitas", w: "h-12" },
+  { logo: logoAna, nombre: "ANA Seguros", w: "h-8" },
+  { logo: logoHDI, nombre: "HDI Seguros", w: "h-9" },
+  { logo: logoBanorte, nombre: "Banorte Seguros", w: "h-9" },
 ];
 
 const SLIDES = [
@@ -273,7 +275,7 @@ export default function PaginaLanding() {
                 key={a.nombre}
                 src={a.logo}
                 alt={a.nombre}
-                className={`${a.w} object-contain opacity-40 hover:opacity-70 grayscale hover:grayscale-0 transition-all duration-300`}
+                className={`${a.w} w-auto object-contain mix-blend-multiply opacity-50 hover:opacity-90 grayscale hover:grayscale-0 transition-all duration-300`}
               />
             ))}
           </div>
