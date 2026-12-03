@@ -204,171 +204,165 @@ function PerfilModal({ v, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 overflow-y-auto"
       style={{
         backdropFilter: "blur(8px)",
         backgroundColor: "rgba(10,15,40,0.55)",
       }}
       onClick={onClose}
     >
-      <div
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="flex items-center gap-4 px-6 py-5 border-b border-gray-100">
-          <div className="w-12 h-12 rounded-2xl bg-[#13193a] text-white flex items-center justify-center text-sm font-bold shrink-0">
-            {v.nombre
-              .split(" ")
-              .map((w) => w[0])
-              .join("")
-              .slice(0, 2)}
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h2 className="text-sm font-bold text-[#13193a]">{v.nombre}</h2>
-              <span className="font-mono text-[11px] text-gray-400">
-                {v.folio}
-              </span>
-              <span className={`text-sm font-bold ${t.cls}`} title={t.label}>
-                {t.icon} {t.label}
-              </span>
+      <div className="min-h-full flex items-center justify-center p-4">
+        <div
+          className="bg-white rounded-2xl shadow-2xl w-full max-w-xl"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Header */}
+          <div className="flex items-center gap-4 px-6 py-5 border-b border-gray-100">
+            <div className="w-12 h-12 rounded-2xl bg-[#13193a] text-white flex items-center justify-center text-sm font-bold shrink-0">
+              {v.nombre
+                .split(" ")
+                .map((w) => w[0])
+                .join("")
+                .slice(0, 2)}
             </div>
-            <p className="text-xs text-gray-400 mt-0.5">
-              {v.oficina} · {v.telefono}
-            </p>
-          </div>
-          <button
-            onClick={onClose}
-            className="w-8 h-8 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-400 shrink-0"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-        </div>
-
-        <div className="p-6 space-y-5">
-          {/* Progreso del mes */}
-          <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100 space-y-3">
-            <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">
-              Mes actual
-            </p>
-            <div className="flex items-center justify-between">
-              <p className="text-3xl font-black text-[#13193a] tabular-nums">
-                {v.actual}
-              </p>
-              <div className="text-right">
-                <p className="text-xs text-gray-500">
-                  Meta: <strong className="text-[#13193a]">{v.meta}</strong>
-                </p>
-                <p className="text-xs text-emerald-600 font-bold">
-                  ${v.primaNeta.toLocaleString("es-MX")} prima neta
-                </p>
-              </div>
-            </div>
-            <div className="space-y-1">
-              <div className="flex justify-between text-[11px]">
-                <span className="text-gray-500">Avance</span>
-                <span
-                  className={`font-bold ${pct >= 100 ? "text-emerald-600" : pct >= 80 ? "text-blue-600" : pct >= 50 ? "text-amber-600" : "text-red-500"}`}
-                >
-                  {pct}%
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h2 className="text-sm font-bold text-[#13193a]">{v.nombre}</h2>
+                <span className="font-mono text-[11px] text-gray-400">
+                  {v.folio}
+                </span>
+                <span className={`text-sm font-bold ${t.cls}`} title={t.label}>
+                  {t.icon} {t.label}
                 </span>
               </div>
-              <div className="h-3 bg-white border border-gray-200 rounded-full overflow-hidden">
-                <div
-                  className={`h-3 rounded-full transition-all duration-700 ${pct >= 100 ? "bg-emerald-500" : pct >= 80 ? "bg-blue-500" : pct >= 50 ? "bg-amber-500" : "bg-red-500"}`}
-                  style={{ width: `${Math.min(pct, 100)}%` }}
-                />
+              {/* Contacto en el encabezado (antes se repetía en una tarjeta al final) */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-gray-400 mt-0.5">
+                <span>{v.oficina}</span>
+                <span className="inline-flex items-center gap-1">
+                  <Phone className="w-3 h-3" aria-hidden="true" />
+                  {v.telefono}
+                </span>
+                <span className="inline-flex items-center gap-1 min-w-0">
+                  <Mail className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{v.email}</span>
+                </span>
               </div>
             </div>
+            <button
+              onClick={onClose}
+              className="w-8 h-8 rounded-xl hover:bg-gray-100 flex items-center justify-center text-gray-400 shrink-0"
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
           </div>
 
-          {/* Historial anual */}
-          <div>
-            <div className="flex items-center justify-between mb-3">
+          <div className="p-6 space-y-5">
+            {/* Progreso del mes */}
+            <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100 space-y-3">
               <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">
-                Historial anual
+                Mes actual
               </p>
-              <p className="text-[11px] text-gray-400">
-                Mejor mes:{" "}
-                <strong className="text-[#13193a]">
-                  {mejorMes} ({Math.max(...v.historial)} pól.)
-                </strong>
-              </p>
-            </div>
-            <MiniHistorialV historial={v.historial} meta={v.meta} />
-            <div className="flex mt-1">
-              {MESES.map((m, i) => (
-                <div key={i} className="flex-1 text-center">
-                  <p
-                    className={`text-[8px] font-medium ${i === MES_ACT ? "text-[#13193a] font-bold" : "text-gray-300"}`}
-                  >
-                    {m}
+              <div className="flex items-center justify-between">
+                <p className="text-3xl font-black text-[#13193a] tabular-nums">
+                  {v.actual}
+                </p>
+                <div className="text-right">
+                  <p className="text-xs text-gray-500">
+                    Meta: <strong className="text-[#13193a]">{v.meta}</strong>
+                  </p>
+                  <p className="text-xs text-emerald-600 font-bold">
+                    ${v.primaNeta.toLocaleString("es-MX")} prima neta
                   </p>
                 </div>
-              ))}
+              </div>
+              <div className="space-y-1">
+                <div className="flex justify-between text-[11px]">
+                  <span className="text-gray-500">Avance</span>
+                  <span
+                    className={`font-bold ${pct >= 100 ? "text-emerald-600" : pct >= 80 ? "text-blue-600" : pct >= 50 ? "text-amber-600" : "text-red-500"}`}
+                  >
+                    {pct}%
+                  </span>
+                </div>
+                <div className="h-3 bg-white border border-gray-200 rounded-full overflow-hidden">
+                  <div
+                    className={`h-3 rounded-full transition-all duration-700 ${pct >= 100 ? "bg-emerald-500" : pct >= 80 ? "bg-blue-500" : pct >= 50 ? "bg-amber-500" : "bg-red-500"}`}
+                    style={{ width: `${Math.min(pct, 100)}%` }}
+                  />
+                </div>
+              </div>
             </div>
-          </div>
 
-          {/* Coberturas más vendidas */}
-          {cobList.length > 0 && (
+            {/* Historial anual */}
             <div>
-              <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">
-                Coberturas más vendidas (mes actual)
-              </p>
-              <div className="space-y-2">
-                {cobList.map(([cob, n], i) => (
-                  <div key={i} className="space-y-0.5">
-                    <div className="flex justify-between text-xs">
-                      <span className="text-gray-700 truncate max-w-56">
-                        {cob}
-                      </span>
-                      <span className="font-bold text-[#13193a] shrink-0 ml-2">
-                        {n} pól.
-                      </span>
-                    </div>
-                    <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-                      <div
-                        className="h-2 rounded-full bg-[#13193a] transition-all"
-                        style={{
-                          width: `${(n / maxCob) * 100}%`,
-                          opacity: 0.85 - i * 0.15,
-                        }}
-                      />
-                    </div>
+              <div className="flex items-center justify-between mb-3">
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest">
+                  Historial anual
+                </p>
+                <p className="text-[11px] text-gray-400">
+                  Mejor mes:{" "}
+                  <strong className="text-[#13193a]">
+                    {mejorMes} ({Math.max(...v.historial)} pól.)
+                  </strong>
+                </p>
+              </div>
+              <MiniHistorialV historial={v.historial} meta={v.meta} />
+              <div className="flex mt-1">
+                {MESES.map((m, i) => (
+                  <div key={i} className="flex-1 text-center">
+                    <p
+                      className={`text-[8px] font-medium ${i === MES_ACT ? "text-[#13193a] font-bold" : "text-gray-300"}`}
+                    >
+                      {m}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
-          )}
 
-          {/* Datos de contacto */}
-          <div className="bg-gray-50 rounded-xl p-4 border border-gray-100">
-            <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-2">
-              Contacto
-            </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-gray-600">
-              <span className="inline-flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-gray-400" aria-hidden="true" />
-                {v.telefono}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Mail className="w-3.5 h-3.5 text-gray-400" aria-hidden="true" />
-                {v.email}
-              </span>
-            </div>
+            {/* Coberturas más vendidas */}
+            {cobList.length > 0 && (
+              <div>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mb-3">
+                  Coberturas más vendidas (mes actual)
+                </p>
+                <div className="space-y-2">
+                  {cobList.map(([cob, n], i) => (
+                    <div key={i} className="space-y-0.5">
+                      <div className="flex justify-between text-xs">
+                        <span className="text-gray-700 truncate max-w-56">
+                          {cob}
+                        </span>
+                        <span className="font-bold text-[#13193a] shrink-0 ml-2">
+                          {n} pól.
+                        </span>
+                      </div>
+                      <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div
+                          className="h-2 rounded-full bg-[#13193a] transition-all"
+                          style={{
+                            width: `${(n / maxCob) * 100}%`,
+                            opacity: 0.85 - i * 0.15,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
