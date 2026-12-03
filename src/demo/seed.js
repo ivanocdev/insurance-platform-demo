@@ -433,7 +433,11 @@ const comision_solicitudes = polizas_amparo.slice(1, 4).map((p, i) => ({
 // ── Siniestros ──────────────────────────────────────────────────────────────────
 
 const TIPOS = ["Colisión", "Colisión", "Cristales", "Robo parcial", "Volcadura", "Atropello"];
-const ESTATUS = ["Reportado", "Asignado", "Arribo", "En proceso", "Cerrado", "Cerrado", "Cerrado"];
+// Estatus de la fila: confirmar el arribo pasa el siniestro directo a
+// "En proceso" (ver services/evidencias.js); "Arribo" solo existe como paso
+// de la línea de tiempo en siniestros_historial.
+const ESTATUS = ["Reportado", "Asignado", "En proceso", "En proceso", "Cerrado", "Cerrado", "Cerrado"];
+const FLUJO_SINIESTRO = ["Reportado", "Asignado", "Arribo", "En proceso", "Cerrado"];
 const ubicaciones = [
   ["Av. Morelos y Calle Galeana", "Centro", 18.9218, -99.2341],
   ["Blvd. Cuauhnáhuac km 4", "Industrial", 18.9056, -99.1983],
@@ -478,7 +482,7 @@ for (let i = 0; i < 18; i++) {
     cp: "62000",
     arribo_lat: ["Arribo", "En proceso", "Cerrado"].includes(estatus) ? lat : null,
     arribo_lng: ["Arribo", "En proceso", "Cerrado"].includes(estatus) ? lng : null,
-    arribo_fecha: ["Arribo", "En proceso", "Cerrado"].includes(estatus) ? isoDateTime(-daysAgo, 12) : null,
+    arribo_fecha: null, // se calcula abajo, después de la hora del reporte
     conductor_nombre: `${cliente.nombre} ${cliente.apellido}`,
     conductor_telefono: cliente.telefono,
     conductor_sexo: "M",
@@ -493,9 +497,13 @@ for (let i = 0; i < 18; i++) {
     conclusiones: estatus === "Cerrado" ? "Se emitió pase a taller y se cerró el reporte." : null,
     created_at: isoDateTime(-daysAgo, between(8, 20)),
   };
+  // El ajustador llega entre 40 min y 2.5 h después de levantado el reporte.
+  if (s.arribo_lat != null) {
+    s.arribo_fecha = new Date(Date.parse(s.created_at) + (40 + ((i * 37) % 110)) * 60000).toISOString();
+  }
   siniestros.push(s);
 
-  const pasos = ESTATUS.slice(0, ESTATUS.indexOf(estatus) + 1).filter((v, idx, a) => a.indexOf(v) === idx);
+  const pasos = FLUJO_SINIESTRO.slice(0, FLUJO_SINIESTRO.indexOf(estatus) + 1);
   pasos.forEach((paso, k) => {
     siniestros_historial.push({
       id: siniestros_historial.length + 1,
