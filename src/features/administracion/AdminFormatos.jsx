@@ -157,12 +157,14 @@ function BotonDescargar({ onDescargar, label }) {
 
 // ── Layout de dos paneles: formulario a la izquierda, PDF a la
 // derecha — en pantallas angostas se apilan (el PDF queda con una
-// altura fija razonable para no forzar scroll infinito). ──────────
+// altura fija razonable para no forzar scroll infinito). El formulario
+// crece con la página (sin caja con scroll) y la vista previa se queda
+// fija a la vista mientras se baja por el formulario. ──────────────
 function PanelDivido({ form, preview }) {
   return (
-    <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <div className="overflow-y-auto pr-1 space-y-4 lg:max-h-[calc(100vh-230px)]">{form}</div>
-      <div className="rounded-2xl border border-gray-200 overflow-hidden bg-gray-100 h-[70vh] lg:h-auto lg:max-h-[calc(100vh-230px)]">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+      <div className="space-y-4">{form}</div>
+      <div className="rounded-2xl border border-gray-200 overflow-hidden bg-gray-100 h-[70vh] lg:sticky lg:top-6 lg:h-[calc(100dvh-3rem)]">
         {preview}
       </div>
     </div>
@@ -483,7 +485,7 @@ export default function AdminFormatos() {
   const [tipo, setTipo] = useState("taller");
 
   return (
-    <div className="p-6 h-full flex flex-col gap-5 bg-gray-50">
+    <div className="p-6 min-h-full flex flex-col gap-5 bg-gray-50">
       <div className="flex items-center gap-3">
         <div className="w-11 h-11 rounded-xl bg-[#13193a]/8 flex items-center justify-center shrink-0">
           <Ticket className="w-5 h-5 text-[#13193a]" />
