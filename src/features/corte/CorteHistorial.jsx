@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { History, Banknote, Search, Calendar } from "lucide-react";
+import { History, Banknote, Search, Calendar, AlertTriangle } from "lucide-react";
 import { supabase } from "../../supabaseClient";
 import { traerTodo } from "../../utils/supabasePaginado";
 import { oficinasDelCorte, filtrarOficinas } from "../../services/oficinasCorte";
@@ -229,8 +229,9 @@ export default function CorteHistorial({ usuario }) {
                           </span>
                         )}
                         {e.cerrado && e.cierre_incompleto && (
-                          <span className="inline-flex items-center text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-200">
-                            ⚠ Cerrado incompleto
+                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-200">
+                            <AlertTriangle className="w-3 h-3 shrink-0" aria-hidden="true" />
+                            Cerrado incompleto
                           </span>
                         )}
                         {faltaComprobante && (

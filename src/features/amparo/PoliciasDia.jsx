@@ -8,6 +8,7 @@ import {
   X as XIcon,
   FileSignature,
   Ban,
+  Lock,
 } from "lucide-react";
 import Swal from "sweetalert2";
 import { supabase } from "../../supabaseClient";
@@ -2088,13 +2089,15 @@ export default function PoliciasDia({ usuario }) {
                   : "Todas las fechas"}
             </span>
             {corteCerrado && (
-              <span className="text-[11px] font-bold text-gray-500 bg-gray-200 px-2.5 py-1 rounded-full">
-                🔒 Corte cerrado
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-gray-500 bg-gray-200 px-2.5 py-1 rounded-full">
+                <Lock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                Corte cerrado
               </span>
             )}
             {soloLectura && (
-              <span className="text-[11px] font-bold text-gray-600 bg-gray-100 border border-gray-200 px-2.5 py-1 rounded-full">
-                👁 Solo lectura
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-gray-600 bg-gray-100 border border-gray-200 px-2.5 py-1 rounded-full">
+                <Eye className="w-3 h-3 shrink-0" aria-hidden="true" />
+                Solo lectura
               </span>
             )}
             {otrasOficinas.length > 0 && (

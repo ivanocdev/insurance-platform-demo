@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Paperclip, CreditCard, CheckCircle2, Loader2 } from "lucide-react";
+import { Paperclip, CreditCard, CheckCircle2, Loader2, Lock } from "lucide-react";
 import { supabase } from "../../supabaseClient";
 import { traerTodo } from "../../utils/supabasePaginado";
 import { verComprobantePago } from "../../services/comprobantesPagoAmparo";
@@ -380,13 +380,14 @@ function ModalCuotasPoliza({ grupo, onClose, onVerComprobante, onAplicar, aplica
         <div className="p-6 space-y-5">
           {grupo.cancelada && (
             <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 text-xs font-semibold">
+              <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               {p.cancelada ? (
                 <>
-                  🔒 Póliza cancelada — ya no se registran cobros nuevos; lo ya recibido sí se puede aplicar.
+                  Póliza cancelada — ya no se registran cobros nuevos; lo ya recibido sí se puede aplicar.
                   {p.cancelada_motivo && <> Motivo: {p.cancelada_motivo}</>}
                 </>
               ) : (
-                <>🔒 Póliza {p.poliza_aura_estatus} en AURA — no se pueden aplicar más cobros aquí.</>
+                <>Póliza {p.poliza_aura_estatus} en AURA — no se pueden aplicar más cobros aquí.</>
               )}
             </div>
           )}

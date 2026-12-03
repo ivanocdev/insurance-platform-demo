@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Paperclip, CreditCard, CheckCircle2, Loader2, Search } from "lucide-react";
+import { Paperclip, CreditCard, CheckCircle2, Loader2, Search, Lock } from "lucide-react";
 import { supabase } from "../../supabaseClient";
 import { traerTodo } from "../../utils/supabasePaginado";
 import {
@@ -508,7 +508,7 @@ function ModalCuotasPoliza({
         <div className="p-6 space-y-5">
           {grupo.cancelada && (
             <div className="flex items-center gap-2 px-4 py-3 rounded-xl bg-gray-100 border border-gray-200 text-gray-500 text-xs font-semibold">
-              🔒{" "}
+              <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               {p.cancelada ? (
                 <>
                   Póliza cancelada — no se pueden registrar más cobros aquí.
