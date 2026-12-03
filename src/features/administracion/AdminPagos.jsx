@@ -625,23 +625,23 @@ export default function AdminPagos({ usuario }) {
           <h1 className="text-lg font-bold text-[#13193a]">Pagos</h1>
           <p className="text-xs text-gray-400 mt-0.5">Recepción y aplicación de pagos</p>
         </div>
-        <div className="flex items-center gap-5">
-          <div className="text-right">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-3 w-full sm:flex sm:w-auto sm:items-center sm:gap-5">
+          <div className="sm:text-right">
             <p className="text-[11px] text-gray-400 uppercase tracking-wide">Por recibir</p>
             <p className="text-lg font-bold text-gray-500 tabular-nums">{nPend}</p>
           </div>
-          <div className="w-px h-8 bg-gray-200" />
-          <div className="text-right">
+          <div className="hidden sm:block w-px h-8 bg-gray-200" />
+          <div className="sm:text-right">
             <p className="text-[11px] text-gray-400 uppercase tracking-wide">Por aplicar</p>
             <p className="text-lg font-bold text-amber-500 tabular-nums">{nAdeudo}</p>
           </div>
-          <div className="w-px h-8 bg-gray-200" />
-          <div className="text-right">
+          <div className="hidden sm:block w-px h-8 bg-gray-200" />
+          <div className="sm:text-right">
             <p className="text-[11px] text-gray-400 uppercase tracking-wide">Monto pendiente</p>
             <p className="text-lg font-bold text-[#13193a] tabular-nums">{fmt$(montoPend)}</p>
           </div>
-          <div className="w-px h-8 bg-gray-200" />
-          <div className="text-right">
+          <div className="hidden sm:block w-px h-8 bg-gray-200" />
+          <div className="sm:text-right">
             <p className="text-[11px] text-gray-400 uppercase tracking-wide">Aplicados</p>
             <p className="text-lg font-bold text-emerald-600 tabular-nums">{nPagado}</p>
           </div>
