@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Zap, Landmark, ShieldCheck, Smartphone } from "lucide-react";
+import { Zap, Landmark, ShieldCheck, Smartphone, Phone, Mail, MapPin } from "lucide-react";
 import amparoLogo from "../assets/amparo_logo.png";
 import amparoLogoBlanco from "../assets/amparo_logo_blanco.png";
 import logoQualitas from "../assets/logo_qualitas.png";
@@ -413,10 +413,10 @@ export default function PaginaLanding() {
                 <img src={amparoLogoBlanco} alt="" className="h-8 w-auto object-contain shrink-0" />
                 <div>
                   <p className="text-sm font-bold text-white/80">AMPARO</p>
-                  <p className="text-[10px] text-white/30">Seguros Automotrices</p>
+                  <p className="text-[10px] text-white/50">Seguros Automotrices</p>
                 </div>
               </div>
-              <p className="text-xs text-white/30 leading-relaxed">
+              <p className="text-xs text-white/60 leading-relaxed">
                 Agencia especializada en seguros automotrices con presencia en Morelos.
               </p>
             </div>
@@ -429,7 +429,7 @@ export default function PaginaLanding() {
                   { label: "Beneficios", href: "#beneficios" },
                   { label: "Contacto", href: "#contacto" },
                 ].map((l) => (
-                  <a key={l.label} href={l.href} className="block text-xs text-white/30 hover:text-white/60 transition-colors">
+                  <a key={l.label} href={l.href} className="block text-xs text-white/60 hover:text-white transition-colors">
                     {l.label}
                   </a>
                 ))}
@@ -440,13 +440,13 @@ export default function PaginaLanding() {
               <p className="text-xs font-bold text-white/50 uppercase tracking-widest mb-4">Contacto</p>
               <div className="space-y-3">
                 {[
-                  { icon: "📞", text: "777 123 4567" },
-                  { icon: "✉️", text: "ventas1@amparo.demo" },
-                  { icon: "📍", text: "Cuernavaca, Morelos" },
-                ].map((c) => (
-                  <div key={c.text} className="flex items-center gap-2.5">
-                    <span className="text-sm">{c.icon}</span>
-                    <p className="text-xs text-white/30">{c.text}</p>
+                  { Icon: Phone, text: "777 123 4567" },
+                  { Icon: Mail, text: "ventas1@amparo.demo" },
+                  { Icon: MapPin, text: "Cuernavaca, Morelos" },
+                ].map(({ Icon, text }) => (
+                  <div key={text} className="flex items-center gap-2.5">
+                    <Icon className="w-4 h-4 text-white/50 shrink-0" aria-hidden="true" />
+                    <p className="text-xs text-white/60">{text}</p>
                   </div>
                 ))}
               </div>
@@ -454,10 +454,10 @@ export default function PaginaLanding() {
           </div>
 
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8">
-            <p className="text-[11px] text-white/20">© 2026 AMPARO · Todos los derechos reservados</p>
+            <p className="text-[11px] text-white/50">© {new Date().getFullYear()} AMPARO · Todos los derechos reservados</p>
             <div className="flex gap-5">
               {["Aviso de privacidad", "Términos y condiciones"].map((l) => (
-                <a key={l} href="#" className="text-[11px] text-white/20 hover:text-white/40 transition-colors">
+                <a key={l} href="#" className="text-[11px] text-white/50 hover:text-white/80 transition-colors">
                   {l}
                 </a>
               ))}
