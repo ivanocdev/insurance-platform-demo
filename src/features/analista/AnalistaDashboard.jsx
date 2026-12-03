@@ -40,7 +40,7 @@ function RingChart({ pagado, adeudo }) {
   const circ  = 2 * Math.PI * r;
   const dash  = (pagado / total) * circ;
   return (
-    <div className="relative w-full min-h-0" style={{ height: "65%" }}>
+    <div className="relative w-full min-h-0 h-[110px] md:h-[65%]">
       <svg width="100%" height="100%" viewBox="0 0 100 100" style={{ transform: "rotate(-90deg)" }}>
         <circle cx="50" cy="50" r={r} fill="none" stroke="#f1f5f9" strokeWidth="8" />
         <circle cx="50" cy="50" r={r} fill="none" stroke="#10b981" strokeWidth="8"
@@ -170,10 +170,10 @@ export default function AnalistaDashboard({ usuario }) {
 
   return (
     <div className="h-full overflow-hidden bg-[#f7f8fa]">
-    <div
-      className="max-w-7xl mx-auto h-full p-6"
-      style={{ display: "grid", gridTemplateRows: "2fr 3fr 8fr 7fr", gap: "10px" }}
-    >
+    {/* Desde md el panel se ajusta a la altura de la pantalla con filas
+        proporcionales; en móvil las filas toman la altura de su contenido
+        (con fr y altura automática se estiraban hasta ocupar 3 pantallas). */}
+    <div className="max-w-7xl mx-auto h-full p-4 md:p-6 grid gap-[10px] md:[grid-template-rows:2fr_3fr_8fr_7fr]">
 
       {/* ── Fila 1: Header (10%) ───────────────────────────── */}
       <div className="flex items-center justify-between gap-4 overflow-hidden mb-[10px]">
@@ -194,7 +194,7 @@ export default function AnalistaDashboard({ usuario }) {
       </div>
 
       {/* ── Fila 2: KPIs (15%) ─────────────────────────────── */}
-      <div className="grid grid-cols-4 gap-2 min-h-0">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 min-h-0">
         {[
           { label: "Por aplicar",     value: nAdeudo,         sub: "pagos pendientes",            num: "text-amber-500",   ico: "text-amber-400",   Icon: Clock,         onClick: () => navigate("/aura/pagos") },
           { label: "Monto pendiente", value: fmt$(montoPend), sub: "por aplicar",                  num: "text-[#13193a]",   ico: "text-gray-400",    Icon: CreditCard,    onClick: () => navigate("/aura/pagos") },
@@ -217,10 +217,10 @@ export default function AnalistaDashboard({ usuario }) {
       </div>
 
       {/* ── Fila 3: Pendientes + Alertas (35%) ─────────────── */}
-      <div className="grid grid-cols-3 gap-2 min-h-0">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 min-h-0">
 
         {/* Pendientes (2/3) */}
-        <div className="col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex">
+        <div className="md:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex">
 
           {/* Izquierda: título + lista (70%) */}
           <div className="flex flex-col overflow-hidden" style={{ width: "75%" }}>
@@ -342,7 +342,7 @@ export default function AnalistaDashboard({ usuario }) {
       </div>
 
       {/* ── Fila 4: Gráfica + Recientes (35%) ──────────────── */}
-      <div className="grid grid-cols-[7fr_3fr] gap-2 min-h-0">
+      <div className="grid grid-cols-1 md:grid-cols-[7fr_3fr] gap-2 min-h-0">
 
         {/* Gráfica por oficina */}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden flex flex-col">
@@ -362,7 +362,7 @@ export default function AnalistaDashboard({ usuario }) {
               </div>
             </div>
           </div>
-          <div className="flex-1 min-h-0 p-3">
+          <div className="flex-1 min-h-[200px] md:min-h-0 p-3">
             {porOficina.length === 0 ? (
               <div className="flex items-center justify-center h-full text-xs text-gray-400">Sin datos disponibles</div>
             ) : (
