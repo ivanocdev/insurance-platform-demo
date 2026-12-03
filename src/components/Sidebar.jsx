@@ -143,7 +143,7 @@ function DesktopSidebar({ usuario, rolNombre, navItems }) {
 
       {/* Logo */}
       <div
-        className={`flex items-center border-b border-white/10 shrink-0 ${collapsed ? "justify-center px-0 py-5" : "gap-3 px-4 py-5"}`}
+        className={`flex items-center border-b border-white/10 shrink-0 pantalla-baja:py-3.5 ${collapsed ? "justify-center px-0 py-5" : "gap-3 px-4 py-5"}`}
       >
         <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
           <LogoSVG size={18} />
@@ -159,7 +159,7 @@ function DesktopSidebar({ usuario, rolNombre, navItems }) {
       </div>
 
       {/* Nav items */}
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-3 scrollbar-none">
+      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-3 pantalla-baja:py-2 scrollbar-none">
         {navItems.map((item) => {
           const isActive = location.pathname === item.path;
           return (
@@ -170,10 +170,10 @@ function DesktopSidebar({ usuario, rolNombre, navItems }) {
               title={item.label}
               onClick={() => setCollapsed(true)}
               className={[
-                "flex items-center mx-2 my-0.5 rounded-xl text-sm font-medium transition-all duration-150 group",
+                "flex items-center mx-2 my-0.5 pantalla-baja:my-px rounded-xl text-sm font-medium transition-all duration-150 group",
                 collapsed
-                  ? "justify-center px-0 py-2.5 h-10"
-                  : "gap-3 px-3 py-2.5",
+                  ? "justify-center px-0 py-2.5 h-10 pantalla-baja:h-8 pantalla-baja:py-1.5"
+                  : "gap-3 px-3 py-2.5 pantalla-baja:py-1.5",
                 isActive
                   ? "bg-white text-[#13193a]"
                   : "text-white/65 hover:bg-white/8 hover:text-white",
