@@ -217,7 +217,7 @@ export default function AdminServicios() {
           <p className="text-gray-400 text-sm mt-0.5">Directorio de proveedores — talleres, grúas, hospitales, despachos legales</p>
         </div>
         <button onClick={() => setModalNuevo(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13193a] hover:bg-[#1e2a50] text-white text-sm font-bold transition-all shadow-lg shadow-[#13193a]/15">
+          className="flex items-center gap-2 shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl bg-[#13193a] hover:bg-[#1e2a50] text-white text-sm font-bold transition-all shadow-lg shadow-[#13193a]/15">
           <Plus className="w-4 h-4" />
           Nuevo proveedor
         </button>

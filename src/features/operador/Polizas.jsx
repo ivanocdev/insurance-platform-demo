@@ -501,7 +501,7 @@ export default function Polizas({ usuario }) {
             setCotActiva(null);
             setTab("nueva");
           }}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13193a] text-white text-sm font-semibold hover:bg-[#1e2a50] transition-all shadow-sm shadow-[#13193a]/15"
+          className="flex items-center gap-2 shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl bg-[#13193a] text-white text-sm font-semibold hover:bg-[#1e2a50] transition-all shadow-sm shadow-[#13193a]/15"
         >
           <Plus className="w-4 h-4" />
           Nueva cotización
